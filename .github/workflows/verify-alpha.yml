@@ -1,0 +1,45 @@
+# Manual verification only. Test the reviewed release commit independently of workflow edits.
+name: Verify Axdrift alpha 1
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.repository == 'Flashzain97/axdrift' && github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    timeout-minutes: 20
+    env:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: 033d00e5bd1bfd4b5498e28f38c48133c0783de1
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.15.0'
+          package-manager-cache: false
+      - name: Verify frozen revision, tests, audit and demo
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          if ((git rev-parse HEAD) -ne '033d00e5bd1bfd4b5498e28f38c48133c0783de1') { throw 'Wrong revision' }
+          node --version
+          npm --version
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run verify:release
+      - name: Check reproducible npm archive
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          npm pack --offline --ignore-scripts --pack-destination "$env:RUNNER_TEMP"
+          $package = Join-Path $env:RUNNER_TEMP 'axdrift-0.1.0-alpha.1.tgz'
+          $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $package).Hash
+          if ($actual -ne '347694d01fb654276734defeed3e65df7513b9a7858678799335a32f1b5e5ec5') { throw "Package hash mismatch $actual" }
+          Write-Output "Verified $actual"
