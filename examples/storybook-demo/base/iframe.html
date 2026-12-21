@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Axdrift Demo — Base Storybook</title>
+  <style>
+    body { margin: 24px; font-family: system-ui, -apple-system, sans-serif; background: #ffffff; color: #111827; }
+    button, [tabindex="0"] {
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1px solid #1e3a8a;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button[aria-disabled="true"] { background: #374151; border-color: #374151; }
+    button:focus-visible, [tabindex="0"]:focus-visible { outline: 3px solid #111827; outline-offset: 2px; }
+    section, article { padding: 16px; border: 1px solid #d1d5db; border-radius: 8px; max-width: 480px; }
+  </style>
+</head>
+<body>
+  <div id="storybook-root"></div>
+  <script>
+    const id = new URLSearchParams(location.search).get("id");
+    const root = document.getElementById("storybook-root");
+
+    if (id === "button--checkout") {
+      root.innerHTML = '<main><h1>Order Summary</h1><button type="button" id="checkout-btn">Complete Checkout</button></main>';
+    } else if (id === "dialog--confirm-modal") {
+      root.innerHTML = '<main><h1>Account Settings</h1><button type="button" id="confirm-ok">Confirm Purchase</button></main>';
+    } else if (id === "banner--announcement") {
+      root.innerHTML = '<main><section aria-labelledby="ann-title"><h2 id="ann-title">Release Notes</h2><button type="button" id="publish-btn" aria-disabled="true">Publish Changes</button></section></main>';
+    } else if (id === "card--refactor-benign") {
+      root.innerHTML = '<main><article><h2>Billing Summary</h2><p>Monthly plan</p><button type="button" id="manage-plan">Manage Plan</button></article></main>';
+    } else {
+      root.innerHTML = '<main><p>Select a story ID.</p></main>';
+    }
+  </script>
+</body>
+</html>

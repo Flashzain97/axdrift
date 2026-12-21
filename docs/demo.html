@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none';" />
+  <title>axdrift Accessibility Regression Report</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 980px; margin: 2rem auto; padding: 0 1rem; color: #111827; background: #f9fafb; }
+    .status { font-weight: 700; margin-bottom: 1rem; padding: 0.6rem 1rem; border-radius: 6px; background: #fff; border: 1px solid #e5e7eb; }
+    .summary { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .stat { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 0.75rem 1rem; }
+    .card { background: #fff; border-left: 5px solid #9ca3af; border-radius: 6px; padding: 1rem; margin-bottom: 1rem; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+    .severity-blocking { border-left-color: #dc2626; }
+    .severity-warning { border-left-color: #d97706; }
+    .severity-inconclusive { border-left-color: #7c3aed; }
+    .severity-info { border-left-color: #2563eb; }
+    .badge { font-weight: 700; font-size: 0.75rem; padding: 2px 6px; border-radius: 4px; background: #f3f4f6; margin-right: 0.5rem; }
+    .badge-tier { background: #e0e7ff; color: #3730a3; }
+    .target { color: #4b5563; font-size: 0.85rem; margin-left: 0.5rem; }
+    pre { background: #f3f4f6; padding: 0.6rem; border-radius: 4px; overflow-x: auto; font-size: 0.85rem; }
+    .crops { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 0.75rem; }
+    body { overflow-wrap: anywhere; }
+    h2 { font-size: 1.15rem; }
+    .crop-pair { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-start; }
+    .crop-pair img { border: 1px solid #d1d5db; display: block; max-width: min(240px, 100%); }
+  </style>
+</head>
+<body>
+  <h1>axdrift Accessibility Regression Report</h1>
+  <div class="status">REVIEW — Blocking findings</div>
+  <div class="summary">
+    <div class="stat">Profile: <strong>tiered</strong></div>
+    <div class="stat">Gate mode: <strong>advisory-first (exit 0)</strong></div>
+    <div class="stat">Targets: <strong>4</strong></div>
+    <div class="stat">Blocking: <strong>2</strong></div>
+    <div class="stat">Warnings: <strong>2</strong></div>
+    <div class="stat">Inconclusive: <strong>0</strong></div>
+    <div class="stat">Incomplete targets: <strong>0</strong></div>
+    <div class="stat">Info: <strong>1</strong></div>
+  </div>
+  
+  
+  
+    <article class="card severity-blocking">
+      <header>
+        <span class="badge">BLOCKING</span>
+        <span class="badge badge-tier">RELIABLE</span>
+        <code>ROLE_DOWNGRADE</code>
+        <span class="target">button--checkout</span>
+      </header>
+      <h2>Interactive role &quot;button&quot; (&quot;Complete Checkout&quot;) downgraded to clickable &quot;presentation&quot;</h2>
+      <p>Base control button#checkout-btn had semantic role &quot;button&quot;, but head renders clickable div#checkout-btn (tabindex) without semantic role.</p>
+      <pre>Base: button#checkout-btn [role=button, name=&quot;Complete Checkout&quot;]
+Head: div#checkout-btn [role=presentation, name=&quot;Complete Checkout&quot;]</pre>
+      
+    </article>
+  
+
+    <article class="card severity-blocking">
+      <header>
+        <span class="badge">BLOCKING</span>
+        <span class="badge badge-tier">RELIABLE</span>
+        <code>NEW_FOCUS_OBSCURED</code>
+        <span class="target">dialog--confirm-modal</span>
+      </header>
+      <h2>Focused button (&quot;Confirm Purchase&quot;) is completely obscured by div.sticky-header-obscuring</h2>
+      <p>All sampled focus points were covered by a fixed/sticky/absolute overlay (WCAG 2.4.11/2.4.12 regression screen).</p>
+      
+      
+    </article>
+  
+
+    <article class="card severity-warning">
+      <header>
+        <span class="badge">WARNING</span>
+        <span class="badge badge-tier">ADVISORY</span>
+        <code>DISABLED_FOCUSABILITY_CHANGED</code>
+        <span class="target">banner--announcement</span>
+      </header>
+      <h2>Disabled button (&quot;Publish Changes&quot;) dropped from keyboard Tab order</h2>
+      <p>Base kept disabled control focusable (aria-disabled), whereas head uses native disabled (unfocusable / unreachable via Tab).</p>
+      <pre>Base: button#publish-btn [disabled=true, ariaDisabled=true, isFocusable=true]
+Head: button#publish-btn [disabled=true, nativeDisabled=true, isFocusable=false]</pre>
+      
+    </article>
+  
+
+    <article class="card severity-warning">
+      <header>
+        <span class="badge">WARNING</span>
+        <span class="badge badge-tier">ADVISORY</span>
+        <code>LANDMARK_LABEL_CHANGED</code>
+        <span class="target">banner--announcement</span>
+      </header>
+      <h2>Landmark &quot;region&quot; lost aria-labelledby reference (&quot;Release Notes&quot; -&gt; &quot;Announcement&quot;)</h2>
+      <p>Landmark label shifted from an element-referenced heading/title (aria-labelledby) to a static attribute label.</p>
+      <pre>Base: section [role=region, aria-labelledby=&quot;Release Notes&quot;]
+Head: section [role=region, name=&quot;Announcement&quot;]</pre>
+      
+    </article>
+  
+
+    <article class="card severity-info">
+      <header>
+        <span class="badge">INFO</span>
+        <span class="badge badge-tier">ADVISORY</span>
+        <code>COPY_CHANGED</code>
+        <span class="target">card--refactor-benign</span>
+      </header>
+      <h2>Copy changed on button: &quot;Manage Plan&quot; -&gt; &quot;Manage Subscription&quot;</h2>
+      <p>Descriptive accessible name updated; non-blocking informational diff.</p>
+      <pre>Base: name=&quot;Manage Plan&quot;
+Head: name=&quot;Manage Subscription&quot;</pre>
+      
+    </article>
+  
+  <footer><small>Visual focus checks use pixel-contrast regression heuristics. Unchanged defects may remain. Review with a keyboard and assistive technology before drawing conclusions about WCAG conformance.</small></footer>
+</body>
+</html>

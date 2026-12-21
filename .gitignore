@@ -1,0 +1,12 @@
+node_modules/
+dist/
+benchmarks/*.tmp
+.axdrift-out/
+*.log
+.env
+.env.*
+.npmrc
+*.pem
+*.key
+*.tgz
+release/**/*.zip

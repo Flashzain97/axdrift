@@ -1,0 +1,70 @@
+# Use after the alpha is published. Both commits must contain a reviewed,
+# self-contained storybook-static/ directory. Never build PR code in this job.
+name: Axdrift advisory report
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: axdrift-advisory-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Set up Node before reading PR files
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+          package-manager-cache: false
+
+      - name: Install the pinned checker outside both checkouts
+        shell: bash
+        run: |
+          set -euo pipefail
+          client="$(mktemp -d "$RUNNER_TEMP/axdrift.XXXXXXXX")"
+          cd "$client"
+          printf '%s\n' '{"private":true}' > package.json
+          npm install --ignore-scripts --no-audit --no-fund --save-exact axdrift@0.1.0-alpha.1
+          test -x /usr/bin/google-chrome
+          echo "AXDRIFT_CLIENT=$client" >> "$GITHUB_ENV"
+
+      - name: Read the base preview
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: before
+          persist-credentials: false
+          sparse-checkout: /storybook-static/
+          sparse-checkout-cone-mode: false
+
+      - name: Read the proposed preview
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: after
+          persist-credentials: false
+          sparse-checkout: /storybook-static/
+          sparse-checkout-cone-mode: false
+
+      - name: Compare static previews and report findings
+        shell: bash
+        run: |
+          set -euo pipefail
+          for tree in before/storybook-static after/storybook-static; do
+            test -d "$tree" && test ! -L "$tree" || exit 2
+            unsafe="$(find -P "$tree" ! -type f ! -type d -printf x -quit)"
+            test -z "$unsafe" || exit 2
+          done
+          cd "$AXDRIFT_CLIENT"
+          node node_modules/axdrift/dist/cli.js diff \
+            --base "$GITHUB_WORKSPACE/before/storybook-static" \
+            --head "$GITHUB_WORKSPACE/after/storybook-static" \
+            --executable-path /usr/bin/google-chrome \
+            --with-axe > "$RUNNER_TEMP/axdrift.md"

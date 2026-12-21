@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Axdrift Demo — Head Storybook</title>
+  <style>
+    body { margin: 24px; font-family: system-ui, -apple-system, sans-serif; background: #ffffff; color: #111827; }
+    button, [tabindex="0"] {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1px solid #1e3a8a;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button:disabled { background: #6b7280; border-color: #6b7280; cursor: not-allowed; }
+    button:focus-visible, [tabindex="0"]:focus-visible { outline: 3px solid #111827; outline-offset: 2px; }
+    section, article { padding: 16px; border: 1px solid #d1d5db; border-radius: 8px; max-width: 480px; }
+    .sticky-header-obscuring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 160px;
+      background: rgb(15, 23, 42);
+      z-index: 40;
+    }
+  </style>
+</head>
+<body>
+  <div id="storybook-root"></div>
+  <script>
+    const id = new URLSearchParams(location.search).get("id");
+    const root = document.getElementById("storybook-root");
+
+    if (id === "button--checkout") {
+      // Regression: native <button> refactored into a clickable <div> without semantic button role
+      root.innerHTML = '<main><h1>Order Summary</h1><div id="checkout-btn" role="presentation" tabindex="0" onclick="window.__checkoutClicked = true">Complete Checkout</div></main>';
+    } else if (id === "dialog--confirm-modal") {
+      // Regression: fixed sticky overlay obscures the keyboard-focused button
+      root.innerHTML = '<main><h1>Account Settings</h1><button type="button" id="confirm-ok">Confirm Purchase</button></main><div class="sticky-header-obscuring" aria-hidden="true"></div>';
+    } else if (id === "banner--announcement") {
+      // Advisory regressions: aria-labelledby replaced with generic aria-label + aria-disabled replaced with native disabled
+      root.innerHTML = '<main><section aria-label="Announcement"><h2 id="ann-title">Release Notes</h2><button type="button" id="publish-btn" disabled>Publish Changes</button></section></main>';
+    } else if (id === "card--refactor-benign") {
+      // Benign DOM wrapper refactor + descriptive copy update
+      root.innerHTML = '<main><div class="wrapper-outer"><div class="wrapper-inner"><article><h2>Billing Summary</h2><p>Monthly subscription</p><div class="btn-slot"><button type="button" id="manage-plan">Manage Subscription</button></div></article></div></div></main>';
+    } else {
+      root.innerHTML = '<main><p>Select a story ID.</p></main>';
+    }
+  </script>
+</body>
+</html>

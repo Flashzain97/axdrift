@@ -1,0 +1,26 @@
+{
+  "suite": "dev",
+  "description": "20 controlled Storybook v8-compatible dev stories (10 true regressions, 6 benign controls, 4 nuanced cases)",
+  "cases": [
+    { "id": "reg--button-to-div", "category": "regression", "expectedOutcome": "blocking", "expectedRules": ["ROLE_DOWNGRADE"] },
+    { "id": "reg--icon-aria-label-lost", "category": "regression", "expectedOutcome": "blocking", "expectedRules": ["LABEL_OR_DESCRIPTION_LOST"] },
+    { "id": "reg--focus-ring-removed", "category": "regression", "expectedOutcome": "blocking", "expectedRules": ["FOCUS_INDICATOR_LOST"] },
+    { "id": "reg--input-label-lost", "category": "regression", "expectedOutcome": "blocking", "expectedRules": ["LABEL_OR_DESCRIPTION_LOST"] },
+    { "id": "reg--input-describedby-lost", "category": "regression", "expectedOutcome": "blocking", "expectedRules": ["LABEL_OR_DESCRIPTION_LOST"] },
+    { "id": "reg--tabindex-minus-one", "category": "regression", "expectedOutcome": "blocking", "expectedRules": ["NEW_UNREACHABLE_CLICKABLE"] },
+    { "id": "reg--unintentional-trap", "category": "regression", "expectedOutcome": "blocking", "expectedRules": ["NEW_KEYBOARD_TRAP"] },
+    { "id": "reg--sticky-obscured-focus", "category": "regression", "expectedOutcome": "blocking", "expectedRules": ["NEW_FOCUS_OBSCURED"] },
+    { "id": "reg--landmark-heading-skip", "category": "regression", "expectedOutcome": "blocking", "expectedRules": ["LANDMARK_OR_HEADING_REGRESSION"] },
+    { "id": "reg--live-region-removed", "category": "regression", "expectedOutcome": "blocking", "expectedRules": ["LANDMARK_OR_HEADING_REGRESSION"] },
+    { "id": "benign--copy-edit", "category": "benign", "expectedOutcome": "clean", "expectedRules": [] },
+    { "id": "benign--wrapper-volatile-id", "category": "benign", "expectedOutcome": "clean", "expectedRules": [] },
+    { "id": "benign--section-removed", "category": "benign", "expectedOutcome": "clean", "expectedRules": [] },
+    { "id": "benign--valid-open-dialog", "category": "benign", "expectedOutcome": "clean", "expectedRules": [] },
+    { "id": "benign--custom-box-shadow-focus", "category": "benign", "expectedOutcome": "clean", "expectedRules": [] },
+    { "id": "benign--preexisting-debt", "category": "benign", "expectedOutcome": "clean", "expectedRules": [] },
+    { "id": "nuance--duplicate-sibling-names", "category": "nuance", "expectedOutcome": "warning", "expectedRules": ["DEGRADED_ACCESSIBLE_NAME"] },
+    { "id": "nuance--generic-placeholder-name", "category": "nuance", "expectedOutcome": "warning", "expectedRules": ["DEGRADED_ACCESSIBLE_NAME"] },
+    { "id": "nuance--weak-focus-contrast", "category": "nuance", "expectedOutcome": "warning", "expectedRules": ["LOW_CONTRAST_FOCUS_INDICATOR"] },
+    { "id": "nuance--caret-only-input", "category": "nuance", "expectedOutcome": "blocking", "expectedRules": ["CARET_ONLY_FOCUS_INDICATOR"] }
+  ]
+}

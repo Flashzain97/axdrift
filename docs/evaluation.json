@@ -1,0 +1,2440 @@
+{
+  "scope": "Known historical pairs. This file omits captured content.",
+  "node": "v26.15.0",
+  "browserByPair": {
+    "P-POS-1": "159.0.8154.58",
+    "P-POS-3": "159.0.8154.58",
+    "P-POS-4": "159.0.8154.58",
+    "S-POS-1": "159.0.8154.58",
+    "S-POS-2": "159.0.8154.58",
+    "S-POS-3": "159.0.8154.58",
+    "S-NEG-2": "159.0.8154.108",
+    "S-NEG-3": "159.0.8154.108",
+    "S-NEG-4": "159.0.8154.108",
+    "S-GHP-6796": "159.0.8154.108",
+    "S-GHP-6813": "159.0.8154.108",
+    "S-GHP-6913": "159.0.8154.108",
+    "S-REF-1": "159.0.8154.108",
+    "S-REF-2": "159.0.8154.108",
+    "S-REF-3": "159.0.8154.108",
+    "S-REF-4": "159.0.8154.108"
+  },
+  "unscoredCompatibilityCheck": {
+    "browser": "159.0.8154.108",
+    "originalBrowser": "159.0.8154.58",
+    "complete": 16,
+    "goodSnapshots": 16,
+    "sameSnapshots": true,
+    "forward": 4,
+    "reverse": 4
+  },
+  "groundTruthSha256": "a0950eedb4115859f127a7d3fe144632a945b626634041f59d70ccf70107c66b",
+  "sourceHashes": {
+    "src/browser.ts": "79db7e5c7f5e7efa11654066fa5315e5a2284a24dd8d592495464cffc6d45ddd",
+    "src/capture/axTree.ts": "fc14b129765ed6bdb0d75f81b4e4f975b99bea99e111ddafcac5f5a560b4de88",
+    "src/capture/axe.ts": "63388ec5b18050be173afabe13fdaa40f06be37356613f1075d08698cb441106",
+    "src/capture/domProbe.ts": "7bf1ff5d4cdf5b906aad2d7adf9dd1b0d94301b54d771e3f55ef8eff75f4d323",
+    "src/capture/focusVisual.ts": "87ad17409dc84cc2053aa329c43326daddee332c4054fd8bf1ca0f79a9643b5d",
+    "src/capture/index.ts": "a804285567d9d8750573756c45b131f96651396b4afdb27105c6b8871ec0f86a",
+    "src/capture/isolatedWorld.ts": "0242e448cc486b9aaee623393af21af926a645c4afbb5920eb4c491a80cb866d",
+    "src/capture/keyboard.ts": "8cfb2725f19e6efdb49bee963043bb0a9a79d4e1ddacd2a878e8b228878ba7d2",
+    "src/capture/sharedConstants.ts": "6f36fc8f38109cd2f4e2eef8d15ba62cfa6261f15479f175bb7f572ce364e862",
+    "src/cli.ts": "e3f6dce61c4aaae319b2591a7aa7a3adfa9fd872a642c47ca0d213469cbd7cc9",
+    "src/diff/align.ts": "10a0f9cbf84d32f706caa57a738d994c5076ee5780c5ec6243ae491f91d3fa0a",
+    "src/diff/index.ts": "f46dcdcc805056683a368728613e5807c4aea64d91b039de8588df0bffe9e187",
+    "src/diff/tiers.ts": "aa2a053ec4e7e88b024e96b2637398847eec432d00fee50f1b394f6001404df6",
+    "src/index.ts": "6c61efb3ee961cceb02d374552d998ee5f3bfe88b1c1b7feccde1c01055cb023",
+    "src/report/html.ts": "03ffa78ffc88d56a81206bfa3072e33f17cef66af3bfcd6459db030753ab66b4",
+    "src/report/markdown.ts": "f914424f6b685974ebe1dda484016a99472576c7aec8c9c6fb1fa8dd519c0a93",
+    "src/report/status.ts": "8982cc0e0207644c993882ef118c88f64e9f9f4c2e7131c1580c898baaa1137e",
+    "src/security/egressProxy.ts": "f1d33d94a06cbab054781b16ed64b609c8d5ebc1c7cd571d0bc556de1eec5de7",
+    "src/security/networkGuard.ts": "44c48f62ea5874e6e649278553fdc0bd72d099eb63c48527166480699a1892d4",
+    "src/security/staticAssetCache.ts": "d75a93c4ac73e87e240059adb7bd655de69ce03cba42d64fe00c929fbe18f434",
+    "src/server.ts": "71e5fb7460d5a729dda322f470144499627925b5c44ee2f1f1142014e8d26ca6",
+    "src/types.ts": "24309dd34a7ae5f4e89825a80aaaa22699a6d023630575ab0423b00bf32768d1"
+  },
+  "pairs": [
+    {
+      "id": "P-POS-1",
+      "sourcePr": "#7915",
+      "repo": "primer/react",
+      "beforeSha": "9659ce767760d85c033e43e7e8ecdfdfb452dcb1",
+      "afterSha": "f58e448961df15e28b4a69950de84d478e2664af",
+      "buildTier": "tier2_docker_primer"
+    },
+    {
+      "id": "P-POS-3",
+      "sourcePr": "#7099",
+      "repo": "primer/react",
+      "beforeSha": "c87db981280090cdccc84d19c607d1462212d223",
+      "afterSha": "4720c2f27cfacc7600244422ee22af9104b5aa09",
+      "buildTier": "tier2_docker_primer"
+    },
+    {
+      "id": "P-POS-4",
+      "sourcePr": "#7603",
+      "repo": "primer/react",
+      "beforeSha": "909e9a8ab7bf1322ed68761285768b34323de660",
+      "afterSha": "328eeecac1e26da37e5291034ff2505983fce30e",
+      "buildTier": "tier2_docker_primer"
+    },
+    {
+      "id": "S-POS-1",
+      "sourcePr": "#6842",
+      "repo": "adobe/spectrum-web-components",
+      "beforeSha": "cab4052ff8a5deed4af4709c93a6bf3a67e8fe58",
+      "afterSha": "bb61c012cd09e49daaa9ba647eaa5e0c1609af20",
+      "buildTier": "tier2_docker_swc_gen2"
+    },
+    {
+      "id": "S-POS-2",
+      "sourcePr": "#6836",
+      "repo": "adobe/spectrum-web-components",
+      "beforeSha": "be922808ae0dc5eb4cded7541c12265254a31b2d",
+      "afterSha": "9d8151f41f7cd363613aa4f3f1ae17739e69dd65",
+      "buildTier": "tier2_docker_swc_gen2"
+    },
+    {
+      "id": "S-POS-3",
+      "sourcePr": "#5031",
+      "repo": "adobe/spectrum-web-components",
+      "beforeSha": "fd2f7126d8558e2ee8aa5b6111c668c17092f421",
+      "afterSha": "650372ac542ebce331abf8847a9c55888bf4651e",
+      "buildTier": "tier1_ghpages"
+    },
+    {
+      "id": "S-NEG-2",
+      "sourcePr": "#6969",
+      "repo": "adobe/spectrum-web-components",
+      "beforeSha": "7ed5788d475b7b21c4842e79ba1f0b4c68f9427c",
+      "afterSha": "62366928846f3666e3714450431234619ea8a9c8",
+      "buildTier": "tier2_docker_swc_gen2"
+    },
+    {
+      "id": "S-NEG-3",
+      "sourcePr": "#6947",
+      "repo": "adobe/spectrum-web-components",
+      "beforeSha": "3bc2e4fe376e5bca35fc016f26b97f7fd4dbbfe5",
+      "afterSha": "7ed5788d475b7b21c4842e79ba1f0b4c68f9427c",
+      "buildTier": "tier2_docker_swc_gen2"
+    },
+    {
+      "id": "S-NEG-4",
+      "sourcePr": "#6976",
+      "repo": "adobe/spectrum-web-components",
+      "beforeSha": "494e7ab026637ead55dfd05eb48a657d4a010594",
+      "afterSha": "3bc2e4fe376e5bca35fc016f26b97f7fd4dbbfe5",
+      "buildTier": "tier2_docker_swc_gen2"
+    },
+    {
+      "id": "S-GHP-6796",
+      "sourcePr": "#6796",
+      "repo": "adobe/spectrum-web-components",
+      "beforeSha": "caa3f6b98e0beb5c75ccf28bbb2a9990d93d02be",
+      "afterSha": "5c7224895ab6ee63d8d0c7d09efcc6564a995127",
+      "buildTier": "tier1_ghpages"
+    },
+    {
+      "id": "S-GHP-6813",
+      "sourcePr": "#6813",
+      "repo": "adobe/spectrum-web-components",
+      "beforeSha": "01bf43d9508890b565de6b493d04ea45d5c1f280",
+      "afterSha": "1cf84f7e75bd9d9a5e3234d13e0eba976491d7d9",
+      "buildTier": "tier1_ghpages"
+    },
+    {
+      "id": "S-GHP-6913",
+      "sourcePr": "#6913",
+      "repo": "adobe/spectrum-web-components",
+      "beforeSha": "f8838af04d29e9eb5b5dea4768d46b174040bf99",
+      "afterSha": "9de014f943ee07aafcc0965a92464bac9aa58bc8",
+      "buildTier": "tier1_ghpages"
+    },
+    {
+      "id": "S-REF-1",
+      "sourcePr": "#6954",
+      "repo": "adobe/spectrum-web-components",
+      "beforeSha": "770bbcd8478cdffc170f1c786e91d4f27e9e2d9f",
+      "afterSha": "c79f3a8551c89f6f0838ae5b363ccb607353a584",
+      "buildTier": "tier2_docker_swc_gen2"
+    },
+    {
+      "id": "S-REF-2",
+      "sourcePr": "#6831",
+      "repo": "adobe/spectrum-web-components",
+      "beforeSha": "b0e1a6af7cd0c1ca3f1a2f4375bae61a9eb8d17f",
+      "afterSha": "5b9a9be577c8e2b85517fd7b1815581a9a1f920f",
+      "buildTier": "tier2_docker_swc_gen2"
+    },
+    {
+      "id": "S-REF-3",
+      "sourcePr": "#6005",
+      "repo": "adobe/spectrum-web-components",
+      "beforeSha": "a9c455831b452093d903d205952c2310a914f60d",
+      "afterSha": "5d35cb7ed447062ebc89cb3e8e00aa8bf9ef3cf8",
+      "buildTier": "tier1_ghpages"
+    },
+    {
+      "id": "S-REF-4",
+      "sourcePr": "#5881",
+      "repo": "adobe/spectrum-web-components",
+      "beforeSha": "d2aa132877dd1827b2fca95c6a52826158a4ab1d",
+      "afterSha": "626e752015a31fe60879f3c9469012f2b725aead",
+      "buildTier": "tier1_ghpages"
+    }
+  ],
+  "earlier": {
+    "counts": {
+      "evaluated": 12,
+      "build_failed": 9
+    },
+    "buildFailures": [
+      "P-NAT-1",
+      "P-NEG-1",
+      "P-NEG-2",
+      "P-NEG-3",
+      "P-NEG-4",
+      "P-POS-2",
+      "P-POS-5",
+      "S-NEG-1",
+      "S-POS-4"
+    ]
+  },
+  "original": {
+    "pairs": 16,
+    "stories": 75,
+    "controls": 68,
+    "total": 858,
+    "complete": 858,
+    "renderCounts": {
+      "rendered": 804,
+      "rendered_no_semantic_ax": 54,
+      "render_failed": 0,
+      "incomplete": 0
+    },
+    "consistentReliablePairs": 16,
+    "consistentAdvisoryPairs": 16,
+    "consistentAllNonInfoPairs": 14,
+    "pairMedianMs": {
+      "count": 16,
+      "min": 1048,
+      "median": 1308,
+      "p95NearestRank": 1589,
+      "max": 1589
+    },
+    "selfDiffSeverity": {
+      "inconclusive": 13
+    },
+    "controlsOnly": {
+      "stories": 136,
+      "axeAdded": 0,
+      "snapshotsChanged": 0,
+      "blocking": 0,
+      "warning": 0,
+      "inconclusive": 0,
+      "info": 0,
+      "nonInfoTargets": 0
+    },
+    "benign": {
+      "stories": 142,
+      "axeAdded": 0,
+      "snapshotsChanged": 0,
+      "blocking": 0,
+      "warning": 0,
+      "inconclusive": 0,
+      "info": 0,
+      "nonInfoTargets": 0
+    },
+    "refactors": {
+      "stories": 88,
+      "axeAdded": 0,
+      "snapshotsChanged": 0,
+      "blocking": 0,
+      "warning": 0,
+      "inconclusive": 0,
+      "info": 0,
+      "nonInfoTargets": 0
+    },
+    "unstableAll": [
+      "P-POS-1",
+      "S-GHP-6813"
+    ],
+    "detail": [
+      {
+        "id": "P-POS-1",
+        "stories": 4,
+        "controls": 4,
+        "captures": 48,
+        "complete": 48,
+        "median": 1344,
+        "reliable": true,
+        "advisory": true,
+        "all": false,
+        "nonInfoSelfDiffs": {
+          "INCONCLUSIVE_FOCUS_CHECK": 8
+        },
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 4,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 4,
+          "info": 0,
+          "nonInfoTargets": 4,
+          "rules": {
+            "INCONCLUSIVE_FOCUS_CHECK": 4
+          }
+        },
+        "reverse": {
+          "stories": 4,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 4,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 4,
+          "rules": {
+            "OPEN_DIALOG_ESCAPE_BROKEN": 4
+          }
+        }
+      },
+      {
+        "id": "P-POS-3",
+        "stories": 8,
+        "controls": 4,
+        "captures": 72,
+        "complete": 72,
+        "median": 1292,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 8,
+          "axeAdded": 0,
+          "snapshotsChanged": 3,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 8,
+          "axeAdded": 0,
+          "snapshotsChanged": 3,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 3,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 3,
+          "rules": {
+            "LANDMARK_LABEL_CHANGED": 3
+          }
+        }
+      },
+      {
+        "id": "P-POS-4",
+        "stories": 1,
+        "controls": 4,
+        "captures": 30,
+        "complete": 30,
+        "median": 1323,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 1,
+          "axeAdded": 0,
+          "snapshotsChanged": 1,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 3,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 1,
+          "axeAdded": 3,
+          "snapshotsChanged": 1,
+          "snapshotErrors": null,
+          "blocking": 3,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 3,
+          "nonInfoTargets": 1,
+          "rules": {
+            "NEW_AXE_VIOLATION": 3
+          }
+        }
+      },
+      {
+        "id": "S-POS-1",
+        "stories": 5,
+        "controls": 4,
+        "captures": 54,
+        "complete": 54,
+        "median": 1583,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 5,
+          "axeAdded": 0,
+          "snapshotsChanged": 5,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 6,
+          "inconclusive": 0,
+          "info": 17,
+          "nonInfoTargets": 5,
+          "rules": {
+            "NEW_FOCUS_PARTIAL_OBSCURED": 6
+          }
+        },
+        "reverse": {
+          "stories": 5,
+          "axeAdded": 0,
+          "snapshotsChanged": 5,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 6,
+          "inconclusive": 0,
+          "info": 17,
+          "nonInfoTargets": 5,
+          "rules": {
+            "DISABLED_FOCUSABILITY_CHANGED": 6
+          }
+        }
+      },
+      {
+        "id": "S-POS-2",
+        "stories": 3,
+        "controls": 4,
+        "captures": 42,
+        "complete": 42,
+        "median": 1321,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 3,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 3,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      },
+      {
+        "id": "S-POS-3",
+        "stories": 8,
+        "controls": 5,
+        "captures": 78,
+        "complete": 78,
+        "median": 1082,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 8,
+          "axeAdded": 1,
+          "snapshotsChanged": 2,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 9,
+          "inconclusive": 0,
+          "info": 1,
+          "nonInfoTargets": 1,
+          "rules": {
+            "NEW_UNREACHABLE_CLICKABLE": 9
+          }
+        },
+        "reverse": {
+          "stories": 8,
+          "axeAdded": 2,
+          "snapshotsChanged": 2,
+          "snapshotErrors": null,
+          "blocking": 1,
+          "warning": 26,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 4,
+          "rules": {
+            "DEGRADED_ACCESSIBLE_NAME": 1,
+            "FOCUS_INDICATOR_LOST": 4,
+            "NEW_AXE_VIOLATION": 1,
+            "NEW_UNREACHABLE_CLICKABLE": 21
+          }
+        }
+      },
+      {
+        "id": "S-NEG-2",
+        "stories": 4,
+        "controls": 3,
+        "captures": 42,
+        "complete": 42,
+        "median": 1589,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 4,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 4,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      },
+      {
+        "id": "S-NEG-3",
+        "stories": 2,
+        "controls": 4,
+        "captures": 36,
+        "complete": 36,
+        "median": 1295,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 2,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 2,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      },
+      {
+        "id": "S-NEG-4",
+        "stories": 3,
+        "controls": 3,
+        "captures": 36,
+        "complete": 36,
+        "median": 1438,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 3,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 3,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      },
+      {
+        "id": "S-GHP-6796",
+        "stories": 5,
+        "controls": 5,
+        "captures": 60,
+        "complete": 60,
+        "median": 1135,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 5,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 5,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      },
+      {
+        "id": "S-GHP-6813",
+        "stories": 3,
+        "controls": 5,
+        "captures": 48,
+        "complete": 48,
+        "median": 1162,
+        "reliable": true,
+        "advisory": true,
+        "all": false,
+        "nonInfoSelfDiffs": {
+          "INCONCLUSIVE_FOCUS_CHECK": 5
+        },
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 3,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 1,
+          "info": 0,
+          "nonInfoTargets": 1,
+          "rules": {
+            "INCONCLUSIVE_FOCUS_CHECK": 1
+          }
+        },
+        "reverse": {
+          "stories": 3,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 2,
+          "info": 0,
+          "nonInfoTargets": 1,
+          "rules": {
+            "INCONCLUSIVE_FOCUS_CHECK": 2
+          }
+        }
+      },
+      {
+        "id": "S-GHP-6913",
+        "stories": 3,
+        "controls": 5,
+        "captures": 48,
+        "complete": 48,
+        "median": 1048,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 3,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 3,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      },
+      {
+        "id": "S-REF-1",
+        "stories": 8,
+        "controls": 4,
+        "captures": 72,
+        "complete": 72,
+        "median": 1445,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 8,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 8,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      },
+      {
+        "id": "S-REF-2",
+        "stories": 8,
+        "controls": 4,
+        "captures": 72,
+        "complete": 72,
+        "median": 1345,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 8,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 8,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      },
+      {
+        "id": "S-REF-3",
+        "stories": 5,
+        "controls": 5,
+        "captures": 60,
+        "complete": 60,
+        "median": 1126,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 5,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 5,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      },
+      {
+        "id": "S-REF-4",
+        "stories": 5,
+        "controls": 5,
+        "captures": 60,
+        "complete": 60,
+        "median": 1189,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 5,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 5,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": null,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      }
+    ],
+    "preRegisteredChecks": {
+      "minPairDeterminismRate": true,
+      "maxBenignRefactorBlockingFpRate": true,
+      "requireLowerNoiseThanConventionalAxSnapshotOnRefactors": false,
+      "minLoopbackCompletenessRate": true
+    },
+    "overallPass": false
+  },
+  "intermediate": {
+    "pairs": 16,
+    "stories": 75,
+    "controls": 68,
+    "total": 858,
+    "complete": 858,
+    "renderCounts": {
+      "rendered": 804,
+      "rendered_no_semantic_ax": 54,
+      "render_failed": 0,
+      "incomplete": 0
+    },
+    "consistentReliablePairs": 16,
+    "consistentAdvisoryPairs": 16,
+    "consistentAllNonInfoPairs": 14,
+    "pairMedianMs": {
+      "count": 16,
+      "min": 1158,
+      "median": 1384,
+      "p95NearestRank": 1672,
+      "max": 1672
+    },
+    "selfDiffSeverity": {
+      "inconclusive": 12
+    },
+    "controlsOnly": {
+      "stories": 136,
+      "axeAdded": 0,
+      "snapshotsChanged": 0,
+      "blocking": 0,
+      "warning": 0,
+      "inconclusive": 0,
+      "info": 0,
+      "nonInfoTargets": 0
+    },
+    "benign": {
+      "stories": 142,
+      "axeAdded": 0,
+      "snapshotsChanged": 0,
+      "blocking": 0,
+      "warning": 0,
+      "inconclusive": 0,
+      "info": 0,
+      "nonInfoTargets": 0
+    },
+    "refactors": {
+      "stories": 88,
+      "axeAdded": 0,
+      "snapshotsChanged": 0,
+      "blocking": 0,
+      "warning": 0,
+      "inconclusive": 0,
+      "info": 0,
+      "nonInfoTargets": 0
+    },
+    "unstableAll": [
+      "P-POS-1",
+      "S-GHP-6813"
+    ],
+    "detail": [
+      {
+        "id": "P-POS-1",
+        "stories": 4,
+        "controls": 4,
+        "captures": 48,
+        "complete": 48,
+        "median": 1443,
+        "reliable": true,
+        "advisory": true,
+        "all": false,
+        "nonInfoSelfDiffs": {
+          "INCONCLUSIVE_FOCUS_CHECK": 8
+        },
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 4,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 4,
+          "info": 4,
+          "nonInfoTargets": 4,
+          "rules": {
+            "INCONCLUSIVE_FOCUS_CHECK": 4
+          }
+        },
+        "reverse": {
+          "stories": 4,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 4,
+          "warning": 4,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 4,
+          "rules": {
+            "NEW_KEYBOARD_TRAP": 4,
+            "OPEN_DIALOG_ESCAPE_BROKEN": 4
+          }
+        }
+      },
+      {
+        "id": "P-POS-3",
+        "stories": 8,
+        "controls": 4,
+        "captures": 72,
+        "complete": 72,
+        "median": 1374,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 8,
+          "axeAdded": 0,
+          "snapshotsChanged": 3,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 8,
+          "axeAdded": 0,
+          "snapshotsChanged": 3,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 3,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 3,
+          "rules": {
+            "LANDMARK_LABEL_CHANGED": 3
+          }
+        }
+      },
+      {
+        "id": "P-POS-4",
+        "stories": 1,
+        "controls": 4,
+        "captures": 30,
+        "complete": 30,
+        "median": 1427,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 1,
+          "axeAdded": 0,
+          "snapshotsChanged": 1,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 3,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 1,
+          "axeAdded": 3,
+          "snapshotsChanged": 1,
+          "snapshotErrors": 0,
+          "blocking": 3,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 3,
+          "nonInfoTargets": 1,
+          "rules": {
+            "NEW_AXE_VIOLATION": 3
+          }
+        }
+      },
+      {
+        "id": "S-POS-1",
+        "stories": 5,
+        "controls": 4,
+        "captures": 54,
+        "complete": 54,
+        "median": 1672,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 5,
+          "axeAdded": 0,
+          "snapshotsChanged": 5,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 6,
+          "inconclusive": 0,
+          "info": 17,
+          "nonInfoTargets": 5,
+          "rules": {
+            "NEW_FOCUS_PARTIAL_OBSCURED": 6
+          }
+        },
+        "reverse": {
+          "stories": 5,
+          "axeAdded": 0,
+          "snapshotsChanged": 5,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 6,
+          "inconclusive": 0,
+          "info": 17,
+          "nonInfoTargets": 5,
+          "rules": {
+            "DISABLED_FOCUSABILITY_CHANGED": 6
+          }
+        }
+      },
+      {
+        "id": "S-POS-2",
+        "stories": 3,
+        "controls": 4,
+        "captures": 42,
+        "complete": 42,
+        "median": 1453,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 3,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 3,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      },
+      {
+        "id": "S-POS-3",
+        "stories": 8,
+        "controls": 5,
+        "captures": 78,
+        "complete": 78,
+        "median": 1192,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 8,
+          "axeAdded": 1,
+          "snapshotsChanged": 2,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 9,
+          "inconclusive": 0,
+          "info": 1,
+          "nonInfoTargets": 1,
+          "rules": {
+            "NEW_UNREACHABLE_CLICKABLE": 9
+          }
+        },
+        "reverse": {
+          "stories": 8,
+          "axeAdded": 2,
+          "snapshotsChanged": 2,
+          "snapshotErrors": 0,
+          "blocking": 1,
+          "warning": 26,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 4,
+          "rules": {
+            "DEGRADED_ACCESSIBLE_NAME": 1,
+            "FOCUS_INDICATOR_LOST": 4,
+            "NEW_AXE_VIOLATION": 1,
+            "NEW_UNREACHABLE_CLICKABLE": 21
+          }
+        }
+      },
+      {
+        "id": "S-NEG-2",
+        "stories": 4,
+        "controls": 3,
+        "captures": 42,
+        "complete": 42,
+        "median": 1642,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 4,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 4,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      },
+      {
+        "id": "S-NEG-3",
+        "stories": 2,
+        "controls": 4,
+        "captures": 36,
+        "complete": 36,
+        "median": 1377,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 2,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 2,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      },
+      {
+        "id": "S-NEG-4",
+        "stories": 3,
+        "controls": 3,
+        "captures": 36,
+        "complete": 36,
+        "median": 1391,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 3,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 3,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      },
+      {
+        "id": "S-GHP-6796",
+        "stories": 5,
+        "controls": 5,
+        "captures": 60,
+        "complete": 60,
+        "median": 1158,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 5,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 5,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      },
+      {
+        "id": "S-GHP-6813",
+        "stories": 3,
+        "controls": 5,
+        "captures": 48,
+        "complete": 48,
+        "median": 1234,
+        "reliable": true,
+        "advisory": true,
+        "all": false,
+        "nonInfoSelfDiffs": {
+          "INCONCLUSIVE_FOCUS_CHECK": 4
+        },
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 3,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 1,
+          "info": 0,
+          "nonInfoTargets": 1,
+          "rules": {
+            "INCONCLUSIVE_FOCUS_CHECK": 1
+          }
+        },
+        "reverse": {
+          "stories": 3,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 1,
+          "info": 0,
+          "nonInfoTargets": 1,
+          "rules": {
+            "INCONCLUSIVE_FOCUS_CHECK": 1
+          }
+        }
+      },
+      {
+        "id": "S-GHP-6913",
+        "stories": 3,
+        "controls": 5,
+        "captures": 48,
+        "complete": 48,
+        "median": 1205,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 3,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 3,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      },
+      {
+        "id": "S-REF-1",
+        "stories": 8,
+        "controls": 4,
+        "captures": 72,
+        "complete": 72,
+        "median": 1476,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 8,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 8,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      },
+      {
+        "id": "S-REF-2",
+        "stories": 8,
+        "controls": 4,
+        "captures": 72,
+        "complete": 72,
+        "median": 1413,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 8,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 8,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      },
+      {
+        "id": "S-REF-3",
+        "stories": 5,
+        "controls": 5,
+        "captures": 60,
+        "complete": 60,
+        "median": 1274,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 5,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 5,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      },
+      {
+        "id": "S-REF-4",
+        "stories": 5,
+        "controls": 5,
+        "captures": 60,
+        "complete": 60,
+        "median": 1243,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 5,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 5,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      }
+    ],
+    "preRegisteredChecks": {
+      "minPairDeterminismRate": true,
+      "maxBenignRefactorBlockingFpRate": true,
+      "requireLowerNoiseThanConventionalAxSnapshotOnRefactors": false,
+      "minLoopbackCompletenessRate": true
+    },
+    "overallPass": false
+  },
+  "final": {
+    "pairs": 16,
+    "stories": 75,
+    "controls": 68,
+    "total": 858,
+    "complete": 857,
+    "renderCounts": {
+      "rendered": 803,
+      "rendered_no_semantic_ax": 54,
+      "render_failed": 0,
+      "incomplete": 1
+    },
+    "consistentReliablePairs": 15,
+    "consistentAdvisoryPairs": 14,
+    "consistentAllNonInfoPairs": 13,
+    "pairMedianMs": {
+      "count": 16,
+      "min": 1251,
+      "median": 1765.5,
+      "p95NearestRank": 2445,
+      "max": 2445
+    },
+    "selfDiffSeverity": {
+      "blocking": 3,
+      "inconclusive": 9,
+      "warning": 2
+    },
+    "controlsOnly": {
+      "stories": 136,
+      "axeAdded": 0,
+      "snapshotsChanged": 0,
+      "blocking": 0,
+      "warning": 0,
+      "inconclusive": 0,
+      "info": 0,
+      "nonInfoTargets": 0
+    },
+    "benign": {
+      "stories": 142,
+      "axeAdded": 0,
+      "snapshotsChanged": 0,
+      "blocking": 0,
+      "warning": 0,
+      "inconclusive": 0,
+      "info": 0,
+      "nonInfoTargets": 0
+    },
+    "refactors": {
+      "stories": 88,
+      "axeAdded": 0,
+      "snapshotsChanged": 0,
+      "blocking": 0,
+      "warning": 0,
+      "inconclusive": 0,
+      "info": 0,
+      "nonInfoTargets": 0
+    },
+    "unstableAll": [
+      "P-POS-1",
+      "S-GHP-6813",
+      "S-REF-3"
+    ],
+    "detail": [
+      {
+        "id": "P-POS-1",
+        "stories": 4,
+        "controls": 4,
+        "captures": 48,
+        "complete": 48,
+        "median": 1526,
+        "reliable": true,
+        "advisory": true,
+        "all": false,
+        "nonInfoSelfDiffs": {
+          "INCONCLUSIVE_FOCUS_CHECK": 8
+        },
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 4,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 4,
+          "info": 0,
+          "nonInfoTargets": 4,
+          "rules": {
+            "INCONCLUSIVE_FOCUS_CHECK": 4
+          }
+        },
+        "reverse": {
+          "stories": 4,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 4,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 4,
+          "rules": {
+            "OPEN_DIALOG_ESCAPE_BROKEN": 4
+          }
+        }
+      },
+      {
+        "id": "P-POS-3",
+        "stories": 8,
+        "controls": 4,
+        "captures": 72,
+        "complete": 72,
+        "median": 1399,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 8,
+          "axeAdded": 0,
+          "snapshotsChanged": 3,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 8,
+          "axeAdded": 0,
+          "snapshotsChanged": 3,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 3,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 3,
+          "rules": {
+            "LANDMARK_LABEL_CHANGED": 3
+          }
+        }
+      },
+      {
+        "id": "P-POS-4",
+        "stories": 1,
+        "controls": 4,
+        "captures": 30,
+        "complete": 30,
+        "median": 1426,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 1,
+          "axeAdded": 0,
+          "snapshotsChanged": 1,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 3,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 1,
+          "axeAdded": 3,
+          "snapshotsChanged": 1,
+          "snapshotErrors": 0,
+          "blocking": 3,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 3,
+          "nonInfoTargets": 1,
+          "rules": {
+            "NEW_AXE_VIOLATION": 3
+          }
+        }
+      },
+      {
+        "id": "S-POS-1",
+        "stories": 5,
+        "controls": 4,
+        "captures": 54,
+        "complete": 54,
+        "median": 1676,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 5,
+          "axeAdded": 0,
+          "snapshotsChanged": 5,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 6,
+          "inconclusive": 0,
+          "info": 17,
+          "nonInfoTargets": 5,
+          "rules": {
+            "NEW_FOCUS_PARTIAL_OBSCURED": 6
+          }
+        },
+        "reverse": {
+          "stories": 5,
+          "axeAdded": 0,
+          "snapshotsChanged": 5,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 6,
+          "inconclusive": 0,
+          "info": 17,
+          "nonInfoTargets": 5,
+          "rules": {
+            "DISABLED_FOCUSABILITY_CHANGED": 6
+          }
+        }
+      },
+      {
+        "id": "S-POS-2",
+        "stories": 3,
+        "controls": 4,
+        "captures": 42,
+        "complete": 42,
+        "median": 1448,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 3,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 3,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      },
+      {
+        "id": "S-POS-3",
+        "stories": 8,
+        "controls": 5,
+        "captures": 78,
+        "complete": 78,
+        "median": 1251,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 8,
+          "axeAdded": 1,
+          "snapshotsChanged": 2,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 9,
+          "inconclusive": 0,
+          "info": 1,
+          "nonInfoTargets": 1,
+          "rules": {
+            "NEW_UNREACHABLE_CLICKABLE": 9
+          }
+        },
+        "reverse": {
+          "stories": 8,
+          "axeAdded": 2,
+          "snapshotsChanged": 2,
+          "snapshotErrors": 0,
+          "blocking": 1,
+          "warning": 26,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 4,
+          "rules": {
+            "DEGRADED_ACCESSIBLE_NAME": 1,
+            "FOCUS_INDICATOR_LOST": 4,
+            "NEW_AXE_VIOLATION": 1,
+            "NEW_UNREACHABLE_CLICKABLE": 21
+          }
+        }
+      },
+      {
+        "id": "S-NEG-2",
+        "stories": 4,
+        "controls": 3,
+        "captures": 42,
+        "complete": 42,
+        "median": 2122,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 4,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 4,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      },
+      {
+        "id": "S-NEG-3",
+        "stories": 2,
+        "controls": 4,
+        "captures": 36,
+        "complete": 36,
+        "median": 2074,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 2,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 2,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      },
+      {
+        "id": "S-NEG-4",
+        "stories": 3,
+        "controls": 3,
+        "captures": 36,
+        "complete": 36,
+        "median": 2080,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 3,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 3,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      },
+      {
+        "id": "S-GHP-6796",
+        "stories": 5,
+        "controls": 5,
+        "captures": 60,
+        "complete": 60,
+        "median": 1510,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 5,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 5,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      },
+      {
+        "id": "S-GHP-6813",
+        "stories": 3,
+        "controls": 5,
+        "captures": 48,
+        "complete": 48,
+        "median": 1700,
+        "reliable": false,
+        "advisory": false,
+        "all": false,
+        "nonInfoSelfDiffs": {
+          "DEGRADED_ACCESSIBLE_NAME": 2,
+          "NEW_AXE_VIOLATION": 3
+        },
+        "snapshot3of3": 0.875,
+        "forward": {
+          "stories": 3,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 3,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 1,
+          "info": 0,
+          "nonInfoTargets": 1,
+          "rules": {
+            "INCONCLUSIVE_FOCUS_CHECK": 1
+          }
+        }
+      },
+      {
+        "id": "S-GHP-6913",
+        "stories": 3,
+        "controls": 5,
+        "captures": 48,
+        "complete": 48,
+        "median": 1831,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 3,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 3,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      },
+      {
+        "id": "S-REF-1",
+        "stories": 8,
+        "controls": 4,
+        "captures": 72,
+        "complete": 72,
+        "median": 1860,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 8,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 8,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      },
+      {
+        "id": "S-REF-2",
+        "stories": 8,
+        "controls": 4,
+        "captures": 72,
+        "complete": 72,
+        "median": 2284,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 8,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 8,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      },
+      {
+        "id": "S-REF-3",
+        "stories": 5,
+        "controls": 5,
+        "captures": 60,
+        "complete": 59,
+        "median": 2301,
+        "reliable": true,
+        "advisory": false,
+        "all": false,
+        "nonInfoSelfDiffs": {
+          "INCOMPLETE_CAPTURE": 1
+        },
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 5,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 5,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      },
+      {
+        "id": "S-REF-4",
+        "stories": 5,
+        "controls": 5,
+        "captures": 60,
+        "complete": 60,
+        "median": 2445,
+        "reliable": true,
+        "advisory": true,
+        "all": true,
+        "nonInfoSelfDiffs": {},
+        "snapshot3of3": 1,
+        "forward": {
+          "stories": 5,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        },
+        "reverse": {
+          "stories": 5,
+          "axeAdded": 0,
+          "snapshotsChanged": 0,
+          "snapshotErrors": 0,
+          "blocking": 0,
+          "warning": 0,
+          "inconclusive": 0,
+          "info": 0,
+          "nonInfoTargets": 0,
+          "rules": {}
+        }
+      }
+    ],
+    "preRegisteredChecks": {
+      "minPairDeterminismRate": false,
+      "maxBenignRefactorBlockingFpRate": true,
+      "requireLowerNoiseThanConventionalAxSnapshotOnRefactors": false,
+      "minLoopbackCompletenessRate": true
+    },
+    "overallPass": false
+  },
+  "verification": {
+    "recomputedRawRounds": 48,
+    "sha256VerifiedSnapshots": 858,
+    "snapshotErrors": 0,
+    "repeatedCustomSnapshots": {
+      "bothSidesStable": 142,
+      "selected": 143
+    },
+    "pageErrors": 3,
+    "capturesWithBlocks": 720,
+    "deniedHosts": {
+      "avatars.githubusercontent.com": 12,
+      "use.typekit.net": 1062
+    },
+    "cacheStores": 0,
+    "targetLatencyMs": {
+      "count": 858,
+      "min": 940,
+      "median": 1828.5,
+      "p95NearestRank": 2737,
+      "max": 7252
+    },
+    "snapshotLatencyMs": {
+      "count": 858,
+      "min": 436,
+      "median": 776.5,
+      "p95NearestRank": 1424,
+      "max": 3016
+    },
+    "stability": [
+      {
+        "id": "P-POS-1",
+        "identicalNonInfoDirections": true,
+        "self": {
+          "after_r0_vs_r1|INCONCLUSIVE_FOCUS_CHECK|components-dialog-features--align-top": 1,
+          "after_r0_vs_r1|INCONCLUSIVE_FOCUS_CHECK|components-dialog-features--bottom-sheet-narrow": 1,
+          "after_r0_vs_r1|INCONCLUSIVE_FOCUS_CHECK|components-dialog-features--custom-width": 1,
+          "after_r0_vs_r1|INCONCLUSIVE_FOCUS_CHECK|components-dialog-features--side-sheet": 1,
+          "after_r0_vs_r2|INCONCLUSIVE_FOCUS_CHECK|components-dialog-features--align-top": 1,
+          "after_r0_vs_r2|INCONCLUSIVE_FOCUS_CHECK|components-dialog-features--bottom-sheet-narrow": 1,
+          "after_r0_vs_r2|INCONCLUSIVE_FOCUS_CHECK|components-dialog-features--custom-width": 1,
+          "after_r0_vs_r2|INCONCLUSIVE_FOCUS_CHECK|components-dialog-features--side-sheet": 1
+        },
+        "forward": [
+          4,
+          4,
+          4
+        ],
+        "reverse": [
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "S-GHP-6813",
+        "identicalNonInfoDirections": false,
+        "self": {
+          "after_r0_vs_r1|NEW_AXE_VIOLATION|overlay--complex-modal": 1,
+          "after_r0_vs_r2|DEGRADED_ACCESSIBLE_NAME|overlay--complex-modal": 1,
+          "after_r0_vs_r2|NEW_AXE_VIOLATION|overlay--complex-modal": 1,
+          "before_r0_vs_r2|DEGRADED_ACCESSIBLE_NAME|overlay--complex-modal": 1,
+          "before_r0_vs_r2|NEW_AXE_VIOLATION|overlay--complex-modal": 1
+        },
+        "forward": [
+          0,
+          1,
+          0
+        ],
+        "reverse": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "id": "S-REF-3",
+        "identicalNonInfoDirections": false,
+        "self": {
+          "after_r0_vs_r2|INCOMPLETE_CAPTURE|picker--open": 1
+        },
+        "forward": [
+          0,
+          0,
+          1
+        ],
+        "reverse": [
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "allRepeats": {
+      "benign": {
+        "stories": 426,
+        "axeAdded": 0,
+        "snapshotsChanged": 0,
+        "blocking": 0,
+        "warning": 0,
+        "inconclusive": 2,
+        "info": 0,
+        "nonInfoTargets": 2
+      },
+      "refactors": {
+        "stories": 264,
+        "axeAdded": 0,
+        "snapshotsChanged": 0,
+        "blocking": 0,
+        "warning": 0,
+        "inconclusive": 2,
+        "info": 0,
+        "nonInfoTargets": 2
+      },
+      "unrelated": {
+        "stories": 408,
+        "axeAdded": 0,
+        "snapshotsChanged": 0,
+        "blocking": 0,
+        "warning": 0,
+        "inconclusive": 0,
+        "info": 0,
+        "nonInfoTargets": 0
+      }
+    }
+  },
+  "unstableOverlaySelfComparisons": [
+    {
+      "side": "bCap",
+      "from": 0,
+      "to": 1,
+      "defaultExit": 0,
+      "gateExit": 0,
+      "findings": []
+    },
+    {
+      "side": "bCap",
+      "from": 0,
+      "to": 2,
+      "defaultExit": 0,
+      "gateExit": 1,
+      "findings": [
+        "DEGRADED_ACCESSIBLE_NAME",
+        "NEW_AXE_VIOLATION"
+      ]
+    },
+    {
+      "side": "aCap",
+      "from": 0,
+      "to": 1,
+      "defaultExit": 0,
+      "gateExit": 1,
+      "findings": [
+        "NEW_AXE_VIOLATION"
+      ]
+    },
+    {
+      "side": "aCap",
+      "from": 0,
+      "to": 2,
+      "defaultExit": 0,
+      "gateExit": 1,
+      "findings": [
+        "DEGRADED_ACCESSIBLE_NAME",
+        "NEW_AXE_VIOLATION"
+      ]
+    }
+  ]
+}

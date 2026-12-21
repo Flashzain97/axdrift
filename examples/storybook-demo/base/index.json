@@ -1,0 +1,29 @@
+{
+  "v": 5,
+  "entries": {
+    "button--checkout": {
+      "id": "button--checkout",
+      "title": "Demo/Button",
+      "name": "Checkout",
+      "type": "story"
+    },
+    "dialog--confirm-modal": {
+      "id": "dialog--confirm-modal",
+      "title": "Demo/Dialog",
+      "name": "ConfirmModal",
+      "type": "story"
+    },
+    "banner--announcement": {
+      "id": "banner--announcement",
+      "title": "Demo/Banner",
+      "name": "Announcement",
+      "type": "story"
+    },
+    "card--refactor-benign": {
+      "id": "card--refactor-benign",
+      "title": "Demo/Card",
+      "name": "RefactorBenign",
+      "type": "story"
+    }
+  }
+}

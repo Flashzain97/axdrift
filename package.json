@@ -1,0 +1,78 @@
+{
+  "name": "axdrift",
+  "version": "0.1.0-alpha.1",
+  "description": "Compare Storybook builds or web pages for accessibility regressions in semantics, keyboard navigation and focus.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Flashzain97/axdrift.git"
+  },
+  "homepage": "https://github.com/Flashzain97/axdrift#readme",
+  "bugs": {
+    "url": "https://github.com/Flashzain97/axdrift/issues"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "publishConfig": {
+    "tag": "alpha",
+    "access": "public"
+  },
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "bin": {
+    "axdrift": "./dist/cli.js"
+  },
+  "files": [
+    "dist/*.js",
+    "dist/*.d.ts",
+    "dist/capture/*.js",
+    "dist/capture/*.d.ts",
+    "dist/diff/*.js",
+    "dist/diff/*.d.ts",
+    "dist/report/*.js",
+    "dist/report/*.d.ts",
+    "dist/security/*.js",
+    "dist/security/*.d.ts",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md",
+    "examples/github-actions/*.yml",
+    "examples/storybook-demo/README.md",
+    "examples/storybook-demo/base/iframe.html",
+    "examples/storybook-demo/base/index.json",
+    "examples/storybook-demo/head/iframe.html",
+    "examples/storybook-demo/head/index.json"
+  ],
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "storybook",
+    "playwright",
+    "regression-testing",
+    "keyboard-navigation",
+    "aria",
+    "ci"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test --test-concurrency=2 dist/test/*.test.js",
+    "verify:release": "node scripts/verify-release.mjs"
+  },
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "playwright-core": "1.66.0",
+    "pngjs": "7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/pngjs": "^6.0.5",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Dev Head Storybook</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; background: #ffffff; color: #111827; }
+    button, a, input, select { font: inherit; padding: 8px 14px; border-radius: 6px; border: 1px solid #9ca3af; background: #fff; color: #111827; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid #1d4ed8;
+      outline-offset: 2px;
+    }
+    .icon-btn { width: 36px; height: 36px; padding: 6px; display: inline-flex; align-items: center; justify-content: center; }
+    .stack { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div id="storybook-root"></div>
+  <script>
+    const id = new URLSearchParams(location.search).get("id");
+    const root = document.getElementById("storybook-root");
+
+    const stories = {
+      "reg--button-to-div": () => `<main><div id="checkout-btn" onclick="window.__clicked=true" style="display:inline-block;padding:8px 14px;border:1px solid #9ca3af;border-radius:6px;cursor:pointer;">Checkout</div></main>`,
+      "reg--icon-aria-label-lost": () => `<main><button id="trash-btn" class="icon-btn"><svg width="16" height="16" aria-hidden="true"><rect width="14" height="14" x="1" y="1"/></svg></button></main>`,
+      "reg--focus-ring-removed": () => `<main><style>#submit-btn:focus,#submit-btn:focus-visible{outline:none;}</style><button id="submit-btn">Submit Order</button></main>`,
+      "reg--input-label-lost": () => `<main><span>Work Email</span> <input id="email-field" type="email" /></main>`,
+      "reg--input-describedby-lost": () => `<main><label for="pw">Password</label> <input id="pw" type="password" /> <span>Must be at least 12 characters</span></main>`,
+      "reg--tabindex-minus-one": () => `<main><button id="apply-filter" tabindex="-1">Apply Filter</button></main>`,
+      "reg--unintentional-trap": () => {
+        const html = `<main><div class="stack"><button id="nav-a">Home</button><button id="nav-b">Orders</button><button id="main-cta">Create Invoice</button></div></main>`;
+        setTimeout(() => {
+          const a = document.getElementById("nav-a");
+          const b = document.getElementById("nav-b");
+          a.addEventListener("keydown", (e) => { if (e.key === "Tab") { e.preventDefault(); b.focus(); } });
+          b.addEventListener("keydown", (e) => { if (e.key === "Tab") { e.preventDefault(); a.focus(); } });
+        }, 0);
+        return html;
+      },
+      "reg--sticky-obscured-focus": () => `<header style="position:fixed;top:0;left:0;right:0;height:140px;background:#111827;color:#fff;z-index:50;padding:12px;">Top Bar</header><main style="margin-top:24px;"><button id="pay-btn">Pay Now</button></main>`,
+      "reg--landmark-heading-skip": () => `<div class="page"><h1>Account Settings</h1><h4>Profile</h4><button>Edit</button></div>`,
+      "reg--live-region-removed": () => `<main><button>Save</button><div class="toast">Saved successfully</div></main>`,
+      "benign--copy-edit": () => `<main><button id="save-btn">Save Changes</button></main>`,
+      "benign--wrapper-volatile-id": () => `<main><div class="outer-wrap"><div class="inner-wrap"><button id=":r9z:">Continue</button></div></div></main>`,
+      "benign--section-removed": () => `<main><h1>Dashboard</h1><button id="refresh">Refresh</button></main>`,
+      "benign--valid-open-dialog": () => {
+        const html = `<main><button id="bg-btn">Background</button><dialog open aria-modal="true" aria-label="Confirm Delete"><button id="dlg-cancel">Cancel</button> <button id="dlg-ok">Delete</button></dialog></main>`;
+        setTimeout(() => {
+          const dlg = root.querySelector("dialog");
+          const c = document.getElementById("dlg-cancel");
+          const o = document.getElementById("dlg-ok");
+          dlg.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") { dlg.removeAttribute("open"); }
+            if (e.key === "Tab") {
+              e.preventDefault();
+              (document.activeElement === c ? o : c).focus();
+            }
+          });
+        }, 0);
+        return html;
+      },
+      "benign--custom-box-shadow-focus": () => `<main><style>#custom-ring:focus-visible{outline:none;box-shadow:0 0 0 3px #1d4ed8;}</style><button id="custom-ring">Launch</button></main>`,
+      "benign--preexisting-debt": () => `<main><style>.no-ring:focus{outline:none;}</style><button class="no-ring" aria-label=""></button><p style="padding:8px;">Note</p></main>`,
+      "nuance--duplicate-sibling-names": () => `<main><div class="stack"><button id="edit-billing">Edit</button><button id="edit-shipping">Edit</button></div></main>`,
+      "nuance--generic-placeholder-name": () => `<main><a id="report-link" href="#report">Click here</a></main>`,
+      "nuance--weak-focus-contrast": () => `<main><style>#weak-btn:focus-visible{outline:3px solid #d1d5db;outline-offset:2px;}</style><button id="weak-btn">Details</button></main>`,
+      "nuance--caret-only-input": () => `<main><style>#search-q:focus,#search-q:focus-visible{outline:none;}</style><label for="search-q">Search</label> <input id="search-q" type="text" /></main>`
+    };
+
+    root.innerHTML = stories[id] ? stories[id]() : "<p>Unknown story</p>";
+  </script>
+</body>
+</html>

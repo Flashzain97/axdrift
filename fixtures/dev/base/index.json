@@ -1,0 +1,25 @@
+{
+  "v": 5,
+  "entries": {
+    "reg--button-to-div": { "id": "reg--button-to-div", "title": "Regressions/ButtonToDiv", "name": "Default", "type": "story" },
+    "reg--icon-aria-label-lost": { "id": "reg--icon-aria-label-lost", "title": "Regressions/IconAriaLabel", "name": "Default", "type": "story" },
+    "reg--focus-ring-removed": { "id": "reg--focus-ring-removed", "title": "Regressions/FocusRingRemoved", "name": "Default", "type": "story" },
+    "reg--input-label-lost": { "id": "reg--input-label-lost", "title": "Regressions/InputLabelLost", "name": "Default", "type": "story" },
+    "reg--input-describedby-lost": { "id": "reg--input-describedby-lost", "title": "Regressions/InputDescribedByLost", "name": "Default", "type": "story" },
+    "reg--tabindex-minus-one": { "id": "reg--tabindex-minus-one", "title": "Regressions/TabindexMinusOne", "name": "Default", "type": "story" },
+    "reg--unintentional-trap": { "id": "reg--unintentional-trap", "title": "Regressions/UnintentionalTrap", "name": "Default", "type": "story" },
+    "reg--sticky-obscured-focus": { "id": "reg--sticky-obscured-focus", "title": "Regressions/StickyObscuredFocus", "name": "Default", "type": "story" },
+    "reg--landmark-heading-skip": { "id": "reg--landmark-heading-skip", "title": "Regressions/LandmarkHeadingSkip", "name": "Default", "type": "story" },
+    "reg--live-region-removed": { "id": "reg--live-region-removed", "title": "Regressions/LiveRegionRemoved", "name": "Default", "type": "story" },
+    "benign--copy-edit": { "id": "benign--copy-edit", "title": "Benign/CopyEdit", "name": "Default", "type": "story" },
+    "benign--wrapper-volatile-id": { "id": "benign--wrapper-volatile-id", "title": "Benign/WrapperVolatileId", "name": "Default", "type": "story" },
+    "benign--section-removed": { "id": "benign--section-removed", "title": "Benign/SectionRemoved", "name": "Default", "type": "story" },
+    "benign--valid-open-dialog": { "id": "benign--valid-open-dialog", "title": "Benign/ValidOpenDialog", "name": "Default", "type": "story" },
+    "benign--custom-box-shadow-focus": { "id": "benign--custom-box-shadow-focus", "title": "Benign/CustomBoxShadowFocus", "name": "Default", "type": "story" },
+    "benign--preexisting-debt": { "id": "benign--preexisting-debt", "title": "Benign/PreexistingDebt", "name": "Default", "type": "story" },
+    "nuance--duplicate-sibling-names": { "id": "nuance--duplicate-sibling-names", "title": "Nuance/DuplicateSiblingNames", "name": "Default", "type": "story" },
+    "nuance--generic-placeholder-name": { "id": "nuance--generic-placeholder-name", "title": "Nuance/GenericPlaceholderName", "name": "Default", "type": "story" },
+    "nuance--weak-focus-contrast": { "id": "nuance--weak-focus-contrast", "title": "Nuance/WeakFocusContrast", "name": "Default", "type": "story" },
+    "nuance--caret-only-input": { "id": "nuance--caret-only-input", "title": "Nuance/CaretOnlyInput", "name": "Default", "type": "story" }
+  }
+}
