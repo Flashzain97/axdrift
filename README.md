@@ -1,14 +1,34 @@
 # Axdrift
 
+[![npm alpha version](https://img.shields.io/npm/v/axdrift/alpha)](https://www.npmjs.com/package/axdrift)
+[![MIT license](https://img.shields.io/github/license/Flashzain97/axdrift)](LICENSE)
+[![GitHub Actions: Verify Axdrift alpha 1](https://github.com/Flashzain97/axdrift/actions/workflows/verify-alpha.yml/badge.svg)](https://github.com/Flashzain97/axdrift/actions/workflows/verify-alpha.yml)
+
 [Source](https://github.com/Flashzain97/axdrift) · [Example report](https://github.com/Flashzain97/axdrift/blob/main/docs/demo.md) · [Evaluation](https://github.com/Flashzain97/axdrift/blob/main/docs/EVALUATION.md) · [Issues](https://github.com/Flashzain97/axdrift/issues)
 
 **Catch accessibility regressions between two builds.** A checkout button can look identical after a refactor yet lose its button role. Axdrift compares Storybook previews or matching web routes in Chromium, reads the accessibility tree, presses Tab and Escape, and reports which stories changed.
 
-This is an experimental MIT-licensed alpha. The CLI runs locally, without an account, subscription, model or hosted service. Try it as a review aid first. It does not certify WCAG conformance, reproduce a screen reader or catch every defect.
+**Experimental alpha.** Axdrift is MIT-licensed and advisory by default. The CLI runs locally, without an account, subscription, model or hosted service. Try it as a review aid first. It does not certify WCAG conformance, reproduce a screen reader or catch every defect.
+
+## Install from npm
+
+Use **Node.js 24 or newer** (26 recommended) and a current sandbox-capable Chrome, Edge or Chromium browser. Run as a non-root user.
+
+Install [Axdrift 0.1.0-alpha.1 from npm](https://www.npmjs.com/package/axdrift/v/0.1.0-alpha.1) in your project. Pin the exact version to keep future updates explicit.
+
+```sh
+npm install --save-dev --save-exact --ignore-scripts axdrift@0.1.0-alpha.1
+```
 
 ## Try four stories
 
-Use **Node.js 24 or newer** (26 recommended) and a current sandbox-capable Chrome, Edge or Chromium browser. Run as a non-root user. From a reviewed Axdrift source checkout, run
+The npm package includes a local demo. From the project where you installed Axdrift, run
+
+```sh
+npm exec --offline -- axdrift diff --base node_modules/axdrift/examples/storybook-demo/base --head node_modules/axdrift/examples/storybook-demo/head --with-axe --html .axdrift-out/demo.html
+```
+
+If you prefer to build from source, extract the source ZIP from the [GitHub prerelease](https://github.com/Flashzain97/axdrift/releases/tag/v0.1.0-alpha.1) and run these commands from its root.
 
 ```sh
 npm ci --ignore-scripts
@@ -30,13 +50,7 @@ The source archive includes the generated report in `docs/demo.md` and `docs/dem
 
 **Why did the command return 0 with blockers?** The CLI reports by default. To make this demo fail a CI job on reliable blockers, repeat the command with `--fail-on-reliable`. That run should return 1.
 
-## Install in another project
-
-To install the reviewed archive from a local path, run `npm install --save-dev --save-exact --ignore-scripts ./axdrift-0.1.0-alpha.1.tgz`. Once the version is available on npm, you can also use
-
-```sh
-npm install --save-dev --save-exact --ignore-scripts axdrift@0.1.0-alpha.1
-```
+## Compare your own Storybooks
 
 From the project containing the installation, compare two self-contained static Storybooks. Each directory needs `index.json` or `stories.json` and `iframe.html`.
 
@@ -52,21 +66,21 @@ npm exec --offline -- axdrift diff --base ./storybook-before --head ./storybook-
 - **URLs** pair by path, query and fragment, ignoring the host. Pass `--urls` with `diff` and a URL or comma-separated URL list on each side. Use matching routes with unique IDs. A changed query, fragment or story ID can leave a target unmatched.
 - **Saved captures** use schema `0.2`. Capture both sides with the same browser, settings and optional axe checks. Pass both JSON files to `diff` for a browser-free comparison. Keep files below 50 MiB, and inspect import limits in [SECURITY.md](SECURITY.md).
 
-For example, with the compiled source CLI, run
+To compare saved captures with the installed CLI, run
 
 ```sh
-node dist/cli.js capture --storybook ./storybook-before --with-axe --out .axdrift-out/before.json
-node dist/cli.js capture --storybook ./storybook-after --with-axe --out .axdrift-out/after.json
-node dist/cli.js diff --base .axdrift-out/before.json --head .axdrift-out/after.json --html .axdrift-out/review.html
+npm exec --offline -- axdrift capture --storybook ./storybook-before --with-axe --out .axdrift-out/before.json
+npm exec --offline -- axdrift capture --storybook ./storybook-after --with-axe --out .axdrift-out/after.json
+npm exec --offline -- axdrift diff --base .axdrift-out/before.json --head .axdrift-out/after.json --html .axdrift-out/review.html
 ```
 
 To compare local web routes, start your own two previews and substitute their URLs in
 
 ```sh
-node dist/cli.js diff --urls --base http://127.0.0.1:4100/cart --head http://127.0.0.1:4200/cart
+npm exec --offline -- axdrift diff --urls --base http://127.0.0.1:4100/cart --head http://127.0.0.1:4200/cart
 ```
 
-Use `node dist/cli.js --help` for all commands. The installed command is `npm exec --offline -- axdrift --help`.
+Run `npm exec --offline -- axdrift --help` for all commands.
 
 ## Interpret a report
 
@@ -113,7 +127,7 @@ Start with the [advisory workflow](examples/github-actions/axdrift-advisory.yml)
 
 **Check repeatability before requiring a green check.** Compare two independent captures of the same build. A changing menu caused an axe-based blocker on unchanged content in our evaluation. Core checks can also vary. Keep unstable previews advisory and confirm findings manually.
 
-After publication, copy an example into `.github/workflows/` only if both commits contain a reviewed `storybook-static/` directory. The examples use the exact PR commits, a fresh hosted runner and its installed Chrome. They do not install project dependencies or build the PR. Adapt the paths and runner to your own trusted build process.
+Copy an example into `.github/workflows/` only if both commits contain a reviewed `storybook-static/` directory. The examples use the exact PR commits, a fresh hosted runner and its installed Chrome. They do not install project dependencies or build the PR. Adapt the paths and runner to your own trusted build process.
 
 The CLI prints Markdown and appends it to `GITHUB_STEP_SUMMARY` when set. Use `--no-step-summary` to opt out. Keep all reports private if the page contains private data. Avoid extra network grants. `--allow-hosts` adds comma-separated hosts or host-and-port entries. `--no-asset-cache` disables the capture-scoped static cache.
 
