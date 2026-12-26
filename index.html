@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Axdrift is an open-source accessibility regression CLI in experimental alpha. Compare Storybook builds or web pages for changes in semantics, keyboard behavior and focus.">
+  <title>Axdrift — Accessibility regression testing</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="./theme.js"></script>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M21 12H4m7-7-7 7 7 7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M5.5 4.7c0-1.5 1-2 2.2-1.3l12 7.3c1 .6 1 2 0 2.6l-12 7.3c-1.2.7-2.2.2-2.2-1.3z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 14A9.5 9.5 0 0 1 10 3 9.4 9.4 0 1 0 21 14Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="i-cursor" viewBox="0 0 24 24"><path d="m9 9 13 5-5 2-2 6zM4 4l2 2M2 10h3m5-8v3m5 0-1 1M5 15l1-1"/></symbol>
+  <symbol id="i-window" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M3 9h18m-15-2.4h.2m3 0h.2"/></symbol>
+  <symbol id="i-focus" viewBox="0 0 24 24"><path d="M3 9V5q0-2 2-2h4m6 0h4q2 0 2 2v4m0 6v4q0 2-2 2h-4m-6 0H5q-2 0-2-2v-4"/><circle cx="12" cy="12" r="4"/></symbol>
+  <symbol id="i-tab" viewBox="0 0 24 24"><path d="M2 12h14m-5-6 6 6-6 6m10-13v14"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M2 3h3l2.4 11.3a2 2 0 0 0 2 1.7H18a2 2 0 0 0 2-1.6L22 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2.6 8.5M3 4v6h6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12.5" height="12.5" rx="2.5"/><path d="M5 15.5H4.8A2 2 0 0 1 3 13.4V5a2 2 0 0 1 2-2h8.5a2 2 0 0 1 2 2"/></symbol>
+  <symbol id="i-done" viewBox="0 0 24 24"><path d="m3 12 6 6L21 6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v6m0 3.5v.1"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 17v-6m0-4v.1"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m8 0h8"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 4a1 1 0 0 1 1-1h8l9 9q1 1 0 2l-7 7q-1 1-2 0l-9-9Z"/><circle cx="8" cy="8" r="1"/></symbol>
+  <symbol id="i-report" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM9 11h6m-6 5h4"/></symbol>
+</svg>
+
+<header class="header">
+  <div class="wrap bar">
+    <a href="#top" class="brand" aria-label="Axdrift home"><img width="37" height="34" src="./assets/mark.svg" alt="">Axdrift</a>
+    <button id="menu" aria-label="Navigation menu" aria-expanded="false" aria-controls="links"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-menu"/></svg><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-close"/></svg></button>
+    <nav id="links" aria-label="Main">
+      <a href="#demo">Demo</a>
+      <a href="#quick-start">Quick start</a>
+      <a href="#benchmarks">Benchmarks</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/Flashzain97/axdrift/blob/main/docs/TECHNICAL.md">Docs <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-up"/></svg></a>
+    </nav>
+    <div class="actions">
+      <button id="theme" aria-label="Switch to light theme"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-sun"/></svg><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-moon"/></svg></button>
+      <a href="https://github.com/Flashzain97/axdrift" class="github" aria-label="Axdrift on GitHub"><img src="./assets/github.svg" alt="" width="19" height="19"><span>GitHub</span></a>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <div class="wrap hero">
+    <div class="intro">
+      <a class="version" href="https://github.com/Flashzain97/axdrift/releases/tag/v0.1.0-alpha.1"><b>v0.1.0-alpha.1</b> <span>Experimental alpha <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-down"/></svg></span></a>
+      <h1>Catch accessibility <em>regressions.</em></h1>
+      <p>A dialog can look unchanged and still ignore Escape. Axdrift’s open-source CLI compares Storybook builds or web pages to catch changes like this.</p>
+      <div class="ctas">
+        <a class="primary" href="#quick-start">Get started <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-right"/></svg></a>
+        <a class="secondary" href="#demo"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-play"/></svg> Try demo</a>
+      </div>
+    </div>
+    <div aria-hidden="true" class="art"><img src="./assets/layers.svg" alt="" width="700" height="510" fetchpriority="high"></div>
+  </div>
+
+  <section id="demo" class="wrap demo" aria-labelledby="demo-title">
+    <div class="demo-head">
+      <h2 id="demo-title">Interactive demo</h2>
+      <span><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-info"/></svg> Illustrative simulation</span>
+    </div>
+    <noscript><p>Enable JavaScript for the interactive comparison, or read the <a href="#primer">Primer Escape findings</a> and the separate <a href="#report">recorded report</a>. A button can lose its role, a dialog can stop closing on Escape, an overlay can hide focus, and a disabled control can drop out of the Tab order.</p></noscript>
+    <div class="lab" hidden>
+      <div class="tools">
+        <div role="tablist" aria-label="Regression examples" aria-describedby="keys">
+          <button role="tab" id="case-0" aria-controls="scene" aria-selected="true" tabindex="0"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-window"/></svg>Dialog Escape</button>
+          <button role="tab" id="case-1" aria-controls="scene" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-cursor"/></svg>Button role</button>
+          <button role="tab" id="case-2" aria-controls="scene" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-focus"/></svg>Obscured focus</button>
+          <button role="tab" id="case-3" aria-controls="scene" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-tab"/></svg>Tab order</button>
+        </div>
+        <span class="sr" id="keys">Use Left and Right arrows to change example. Tab to the comparison controls.</span>
+      </div>
+      <div id="scene" role="tabpanel" aria-labelledby="case-0">
+        <div class="canvas">
+          <div class="controls">
+            <div class="switch" role="group" aria-label="Component version">
+              <button aria-pressed="false">Before</button><button aria-pressed="true">After</button>
+            </div>
+            <button id="reset" aria-label="Reset this example to Before"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-reset"/></svg> Reset</button>
+          </div>
+          <div class="stage">
+            <div data-scene="escape">
+              <div class="mock-dialog" role="group" aria-label="Simulated dialog">
+                <strong>Discard changes?</strong>
+                <button id="close-dialog" aria-label="Close simulated dialog" aria-describedby="escape-help">Close</button>
+              </div>
+              <span class="sr" id="escape-help">Press Escape to test dismissal or activate Close to exit the dialog.</span>
+              <div class="dismissed" hidden>Dialog closed</div>
+              <button id="escape" class="send">Send Escape</button>
+            </div>
+            <div data-scene="role" hidden>
+              <button class="checkout" aria-describedby="hint"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-cart"/></svg>Complete Checkout</button>
+              <div class="role-label" aria-hidden="true">role: <span>presentation</span></div>
+              <button class="send" id="enter-example">Simulate Enter</button>
+            </div>
+            <div data-scene="focus" hidden>
+              <div class="occlusion" aria-hidden="true">
+                <span class="mock-button">Confirm Purchase</span>
+                <span class="overlay"><svg class="icon" aria-hidden="true" width="18" height="18"><use href="#i-menu"/></svg>Sticky header<span class="avatar"></span></span>
+              </div>
+              <button class="send" id="peek" aria-pressed="false" aria-describedby="hint">Look under header</button>
+            </div>
+            <div data-scene="tab" hidden>
+              <div class="path" aria-hidden="true"><span>Edit</span><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-right"/></svg><span>Publish Changes</span><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-right"/></svg><span>Done</span></div>
+              <button id="step" class="send" aria-describedby="hint">Simulate Tab <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-tab"/></svg></button>
+            </div>
+          </div>
+          <p id="hint"></p>
+        </div>
+        <div class="inspect">
+          <div class="finding"><h3 id="finding"></h3><span id="severity" class="pill"></span></div>
+          <div class="diff">
+            <div class="baseline"><b>Before</b> <code></code></div>
+            <div class="change"><b>After</b> <code></code></div>
+          </div>
+          <p id="detection"></p>
+          <code id="rule"></code>
+        </div>
+      </div>
+      <div class="lab-foot">
+        <span>Switch between Before and After to compare. No live scan runs here.</span>
+        <a id="evidence" href="#primer"><span>Primer #7915 evidence</span> <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-right"/></svg></a>
+      </div>
+      <div id="announcement" role="status" class="sr" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </section>
+
+  <section id="report" class="wrap section split" aria-labelledby="report-title">
+    <div>
+      <span class="eyebrow">Recorded output</span>
+      <h2 id="report-title">Read the diff.</h2>
+      <p>These summaries come from a real run on the four bundled stories. Expand a finding for a review tip. The Escape example above comes from a separate historical test.</p>
+      <p>The CLI reports blockers for review by default. This run exits <code>0</code> because enforcement is off.</p>
+      <a class="inline" href="https://github.com/Flashzain97/axdrift/blob/main/docs/demo.md">Original report <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-up"/></svg></a>
+    </div>
+    <div class="panel report">
+      <div class="report-head"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-report"/></svg> <strong>Accessibility report</strong><span>Advisory mode</span></div>
+      <p>4 stories · 2 blockers · 2 warnings · 1 info</p>
+      <details open>
+        <summary><span class="pill blocking">Blocking</span><code>ROLE_DOWNGRADE</code><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-chevron"/></svg></summary>
+        <div><code>button--checkout</code><p>“Complete Checkout” changed from a button to a clickable element with a presentation role.</p><p><strong>Review tip</strong> · Use a native button and check activation by keyboard.</p></div>
+      </details>
+      <details>
+        <summary><span class="pill blocking">Blocking</span><code>NEW_FOCUS_OBSCURED</code><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-chevron"/></svg></summary>
+        <div><code>dialog--confirm-modal</code><p>A fixed header completely covered “Confirm Purchase” when the button received focus.</p><p><strong>Review tip</strong> · Tab through the page with the header visible. Check where the browser scrolls.</p></div>
+      </details>
+      <details>
+        <summary><span class="pill warning">Warning</span><code>DISABLED_FOCUSABILITY_CHANGED</code><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-chevron"/></svg></summary>
+        <div><code>banner--announcement</code><p>The disabled “Publish Changes” button dropped out of the Tab order.</p><p><strong>Review tip</strong> · Check if people can still discover the disabled action and why it is unavailable.</p></div>
+      </details>
+      <details>
+        <summary><span class="pill warning">Warning</span><code>LANDMARK_LABEL_CHANGED</code><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-chevron"/></svg></summary>
+        <div><code>banner--announcement</code><p>The region lost its aria-labelledby reference. Its label changed from “Release Notes” to “Announcement”.</p><p><strong>Review tip</strong> · Check whether the region still has a meaningful name in context.</p></div>
+      </details>
+      <details>
+        <summary><span class="pill info">Info</span><code>COPY_CHANGED</code><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-chevron"/></svg></summary>
+        <div><code>card--refactor-benign</code><p>“Manage Plan” became “Manage Subscription”.</p><p><strong>Review tip</strong> · Both labels are descriptive. Confirm the new wording is intentional.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section id="quick-start" class="wrap section" aria-labelledby="quick-title">
+    <span class="eyebrow">Quick start</span>
+    <h2 id="quick-title">Run your first comparison.</h2>
+    <p class="lead">You’ll need Node.js 24+ and a current Chrome, Edge or Chromium browser that can run with its sandbox enabled. Use a non-root account.</p>
+    <ol class="steps" role="list">
+      <li>
+        <div>
+          <h3>Install Axdrift</h3>
+          <p>Open a terminal in a project with a <code>package.json</code>. Run this to pin the <a href="https://www.npmjs.com/package/axdrift/v/0.1.0-alpha.1">experimental alpha</a> as a development dependency.</p>
+        </div>
+        <div class="snippet">
+          <div><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-terminal"/></svg> Terminal <button class="copy" aria-label="Copy install command" data-copy><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-copy"/></svg><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-done"/></svg><span>Copy</span></button></div>
+          <pre><code><span class="cmd">npm</span> install <span class="flag">--save-dev --save-exact</span> <span class="value">axdrift@0.1.0-alpha.1</span></code></pre>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Compare the demo builds</h3>
+          <p>Run this single command from the same directory. It uses the bundled Storybooks and includes selected axe-core checks.</p>
+        </div>
+        <div class="snippet">
+          <div><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-terminal"/></svg> Terminal <button class="copy" aria-label="Copy demo command" data-copy><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-copy"/></svg><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-done"/></svg><span>Copy</span></button></div>
+          <pre><code><span class="cmd">npm</span> exec <span class="flag">--offline --</span> axdrift diff <span class="flag">--base</span> <span class="value">node_modules/axdrift/examples/storybook-demo/base</span> <span class="flag">--head</span> <span class="value">node_modules/axdrift/examples/storybook-demo/head</span> <span class="flag">--with-axe --html</span> <span class="value">.axdrift-out/demo.html</span></code></pre>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Review the findings</h3>
+          <p>Open <code>.axdrift-out/demo.html</code> in your browser. Compare it with the <a href="#report">recorded output</a>. Then replace the two demo paths with your own reviewed static builds.</p>
+        </div>
+        <div class="reference">
+          <a href="https://github.com/Flashzain97/axdrift/blob/main/examples/storybook-demo/README.md">Demo walkthrough <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-up"/></svg></a>
+          <a href="https://github.com/Flashzain97/axdrift/blob/main/docs/TECHNICAL.md">CLI and JavaScript API <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-up"/></svg></a>
+          <a href="https://github.com/Flashzain97/axdrift/blob/main/SECURITY.md">Running previews safely <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-up"/></svg></a>
+        </div>
+      </li>
+    </ol>
+    <details class="ci panel">
+      <summary><img width="22" height="22" alt="" src="./assets/github.svg"> GitHub Actions integration <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-chevron"/></svg></summary>
+      <div class="ci-content">
+        <p>Start with the <a href="https://github.com/Flashzain97/axdrift/blob/main/examples/github-actions/axdrift-advisory.yml">full advisory workflow</a>. Save it in <code>.github/workflows/</code> only if both commits include a reviewed <code>storybook-static/</code> directory. The workflow installs the pinned checker separately, reads the two previews and appends a report to the job summary.</p>
+        <div class="snippet">
+          <div><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-terminal"/></svg> Advisory step · excerpt <button class="copy" aria-label="Copy advisory workflow excerpt" data-copy><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-copy"/></svg><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-done"/></svg><span>Copy</span></button></div>
+          <pre><code><span class="flag">- name:</span> Compare static previews
+  <span class="flag">shell:</span> bash
+  <span class="flag">run:</span> |
+    set -euo pipefail
+    cd <span class="value">"$AXDRIFT_CLIENT"</span>
+    node node_modules/axdrift/dist/cli.js diff \
+      --base <span class="value">"$GITHUB_WORKSPACE/before/storybook-static"</span> \
+      --head <span class="value">"$GITHUB_WORKSPACE/after/storybook-static"</span> \
+      --executable-path /usr/bin/google-chrome \
+      --with-axe &gt; <span class="value">"$RUNNER_TEMP/axdrift.md"</span></code></pre>
+        </div>
+        <p>The excerpt depends on the setup and safety checks in the full workflow. Previews execute JavaScript. Isolate untrusted code, keep secrets out of reach and restrict network access. Keep reports private if they contain sensitive data.</p>
+        <p>Test a build against itself more than once before enabling the <a href="https://github.com/Flashzain97/axdrift/blob/main/examples/github-actions/axdrift-reliable-gate.yml">optional blocking workflow</a>. It uses <code>--fail-on-reliable</code> without <code>--with-axe</code>, so axe-only defects are outside that gate.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="benchmarks" class="section wrap" aria-labelledby="bench-title">
+    <span class="eyebrow">Benchmarks</span>
+    <h2 id="bench-title">What the alpha caught and missed.</h2>
+    <div class="evidence">
+      <div>
+        <h3 id="primer" tabindex="-1">Four dialogs ignored Escape</h3>
+        <p>We compared the fixed build of <a href="https://github.com/primer/react/pull/7915">Primer React #7915</a> against the older build, reversing the fix. With focus on Close, the older dialogs stayed open on Escape. Axdrift flagged all four stories with warnings in each of three runs. A separate check confirmed that Enter on Close still worked in all four. These weren’t keyboard traps.</p>
+        <p>On those stories, the configured axe check found no new serious or critical violations. A custom Chromium accessibility-tree snapshot comparison found no changes. This was a narrow comparison with a custom baseline, distinct from Playwright ARIA snapshots.</p>
+        <a class="inline" href="https://github.com/Flashzain97/axdrift/blob/033d00e5bd1bfd4b5498e28f38c48133c0783de1/docs/EVALUATION.md#unstable-results-and-false-alarms">Recorded Primer findings <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-up"/></svg></a>
+      </div>
+      <div>
+        <h3>Repeatability missed the 95% goal</h3>
+        <p>Across 16 selected historical pairs, 857 of 858 captures completed. One picker timed out. The table counts pairs that met each criterion over three runs in both directions, including comparisons against the same build.</p>
+        <table>
+          <caption class="sr">Final alpha repeatability across 16 pairs</caption>
+          <thead><tr><th scope="col">Criterion</th><th scope="col">Pairs</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Reliable blockers</th><td><span class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="empty"></i></span>15/16</td></tr>
+            <tr><th scope="row">Advisory findings</th><td><span class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="empty"></i><i class="empty"></i></span>14/16</td></tr>
+            <tr><th scope="row">All non-info findings</th><td><span class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></span>13/16</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="caution"><strong>Limits of the evidence.</strong> Twelve pairs were reused. On four refactors, both Axdrift and the snapshot baseline produced zero alerts. A changing Spectrum menu triggered false axe-based blockers in three of four same-build comparisons. Axdrift missed an arrow-key change, an overlay race and a subtle border change. This sample cannot establish overall accuracy.</p>
+    <a href="https://github.com/Flashzain97/axdrift/blob/main/docs/EVALUATION.md" class="inline">Read the evaluation and methodology <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-up"/></svg></a>
+  </section>
+
+  <section id="faq" class="wrap section split" aria-labelledby="faq-title">
+    <div><span class="eyebrow">FAQ</span><h2 id="faq-title">Common questions.</h2></div>
+    <div class="faq-list">
+      <details><summary>Do I need Storybook?<svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-plus"/></svg></summary><p>No. Run <code>diff --urls</code> with a base and head URL for the same route. Axdrift pairs paths, queries and fragments across hosts. You can also compare two compatible saved captures without launching a browser. See the <a href="https://github.com/Flashzain97/axdrift#choose-what-to-compare">comparison examples</a>.</p></details>
+      <details><summary>Will findings fail my build?<svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-plus"/></svg></summary><p>By default, findings are advisory and a usable comparison exits 0. The optional <code>--fail-on-reliable</code> gate exits 1 on reliable blockers. Invalid input, runtime errors or no usable comparison can return 2. Always check coverage, incomplete targets and inconclusive results.</p></details>
+      <details><summary>Can a clean diff establish WCAG compliance?<svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-plus"/></svg></summary><p>No. An unchanged barrier can appear in both builds. The alpha examines initial states in Chromium and can miss complex interactions. Continue testing with a keyboard, assistive technology and people who use it.</p></details>
+      <details><summary>What if Chromium is missing?<svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-plus"/></svg></summary><p>Install a supported browser or run <code>node node_modules/playwright-core/cli.js install chromium</code> after installing Axdrift. If needed, set <code>CHROME_PATH</code> to a trusted browser executable. Keep the sandbox enabled.</p></details>
+      <details><summary>Does Axdrift send my pages to a service?<svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-plus"/></svg></summary><p>The CLI runs locally without an Axdrift account or hosted backend. Installation requires network access, and URLs you test can make requests. Only compare authorized targets. Treat previews as executable code and protect any sensitive reports.</p></details>
+      <details><summary>How can I contribute?<svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-plus"/></svg></summary><p>Read the <a href="https://github.com/Flashzain97/axdrift/blob/main/CONTRIBUTING.md">contribution guide</a>. For a misclassification, <a href="https://github.com/Flashzain97/axdrift/issues">open an issue</a> with a small before-and-after example, expected keyboard behavior, sanitized output, command and versions. For security issues, use <a href="https://github.com/Flashzain97/axdrift/security/advisories/new">private reporting</a> on GitHub.</p></details>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Axdrift, back to top"><img width="37" height="34" src="./assets/mark.svg" alt="">Axdrift</a>
+    <span>Open source · <a href="https://github.com/Flashzain97/axdrift/blob/main/LICENSE">MIT license</a></span>
+    <nav aria-label="Project">
+      <a href="https://github.com/Flashzain97/axdrift">GitHub</a><a href="https://www.npmjs.com/package/axdrift/v/0.1.0-alpha.1">npm</a><a href="https://github.com/Flashzain97/axdrift/issues">Issues</a><a href="https://github.com/Flashzain97/axdrift/blob/main/CONTRIBUTING.md">Contribute</a><a href="https://github.com/Flashzain97/axdrift/security">Security</a>
+    </nav>
+  </div>
+</footer>
+<div class="sr" id="copy-status" role="status" aria-atomic="true"></div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 700 510" fill="none">
+  <defs>
+    <radialGradient id="fall"><stop offset=".23" stop-color="white"/><stop offset="1"/></radialGradient>
+    <mask id="vignette"><ellipse cx="350" cy="260" rx="350" ry="250" fill="url(#fall)"/></mask>
+    <pattern id="grid" width="64" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 0 64 32M64 0 0 32" stroke="#9a7ffe" stroke-opacity=".32" stroke-width=".7"/>
+      <circle r="1.2" cx="32" cy="16" fill="#a891ff" opacity=".5"/>
+    </pattern>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".85" fill="#b09bff" opacity=".4"/></pattern>
+    <linearGradient id="wall" x2="1" y2=".45">
+      <stop stop-color="#412678"/><stop offset=".23" stop-color="#996af6"/><stop offset=".42" stop-color="#29174a"/><stop offset=".61" stop-color="#ae88ff"/><stop offset=".78" stop-color="#4b278b"/><stop offset="1" stop-color="#301b6a"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".58" y2="1">
+      <stop stop-color="#7041da"/><stop offset=".3" stop-color="#cebaff"/><stop offset=".56" stop-color="#794af3"/><stop offset=".76" stop-color="#f7eeff"/><stop offset="1" stop-color="#9660ff"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="1" y2="1">
+      <stop stop-color="#4a3976"/><stop offset=".28" stop-color="#231b3c"/><stop offset=".67" stop-color="#19132f"/><stop offset="1" stop-color="#543396"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" x2="1" y2=".8">
+      <stop stop-color="#fff" stop-opacity=".14"/><stop offset=".34" stop-color="#ab99ff" stop-opacity="0"/>
+      <stop offset=".62" stop-color="#977aff" stop-opacity=".06"/><stop offset="1" stop-color="#dacadf" stop-opacity=".22"/>
+    </linearGradient>
+    <linearGradient id="bottom" x2=".86" y2="1">
+      <stop stop-color="#170d25"/><stop offset=".6" stop-color="#241443"/><stop offset="1" stop-color="#392165"/>
+    </linearGradient>
+    <linearGradient id="action" x2=".9" y2=".58">
+      <stop stop-color="#9c71ff"/><stop offset=".6" stop-color="#7840fb"/><stop offset="1" stop-color="#a575ff"/>
+    </linearGradient>
+    <linearGradient id="cursor" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="white"/><stop offset=".65" stop-color="#e9dfff"/><stop offset="1" stop-color="#b992ff"/>
+    </linearGradient>
+    <linearGradient id="shaft" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#9258ff" stop-opacity=".38"/><stop offset=".5" stop-color="#7441f8" stop-opacity=".035"/><stop offset="1" stop-color="#8146ef" stop-opacity=".2"/>
+    </linearGradient>
+    <radialGradient id="pool">
+      <stop stop-color="#7e35ff" stop-opacity=".66"/><stop offset=".65" stop-color="#7634ff" stop-opacity=".2"/><stop offset="1" stop-color="#7a3bff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="halo" x="-100%" y="-150%" width="300%" height="400%"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="bloom" x="-100%" y="-150%" width="300%" height="400%"><feGaussianBlur stdDeviation="3"/></filter>
+    <rect id="plate" width="324" height="224" rx="19"/>
+    <rect id="button" x="67" y="128" width="190" height="52" rx="11"/>
+    <g id="node">
+      <rect x="-26" y="-18" width="52" height="38" rx="8" fill="#2c1757" stroke="#9161ff" stroke-width="1.6"/>
+      <rect x="-26" y="-22" width="52" height="38" rx="8" fill="#482684" stroke="#c09aff" stroke-width="1.5"/>
+      <path d="M-10 -3H10" stroke="#ecdfff" stroke-linecap="round" stroke-width="4"/>
+    </g>
+    <g id="pin">
+      <circle r="8" fill="#995aff" filter="url(#bloom)"/>
+      <circle r="3.25" fill="#faf5ff" stroke="#cca4ff"/>
+    </g>
+    <path id="plus" d="M-5 0H5M0-5V5" stroke="#c7afff" stroke-width="1.3"/>
+    <path id="pointer" d="M0 0 17 64 29 45 47 68 58 59 40 37 63 31Z" stroke-linejoin="round"/>
+  </defs>
+
+  <!-- The two screens share a projected coordinate system. -->
+  <rect width="700" height="510" fill="url(#grid)" mask="url(#vignette)"/>
+  <ellipse cx="351" cy="297" rx="320" ry="207" fill="url(#pool)" opacity=".52"/>
+  <g opacity=".8">
+    <use xlink:href="#plus" x="96" y="112"/><use xlink:href="#plus" x="32" y="272"/>
+    <use xlink:href="#plus" x="608" y="80"/><use xlink:href="#plus" x="640" y="336"/>
+    <use xlink:href="#plus" x="160" y="400"/><use xlink:href="#plus" x="512" y="416"/>
+  </g>
+  <g stroke="#9265ff" stroke-linejoin="round" stroke-width="1.25">
+    <path d="M40 236 96 208H176L244 174M458 365 512 392 608 344M465 207 576 152H609L667 123" opacity=".54"/>
+    <path d="M64 352 160 400 288 336M514 285 608 238 662 265" opacity=".48" stroke-dasharray="3 5"/>
+  </g>
+  <g transform="matrix(.9 -.44 .9 .5 101 332)">
+    <use xlink:href="#plate" stroke="#703eff" stroke-width="18" opacity=".55" filter="url(#halo)"/>
+    <use xlink:href="#plate" x="-11" y="11" fill="url(#wall)" stroke="#7d52ec" stroke-width="1.4"/>
+    <use xlink:href="#plate" x="-6" y="6" stroke="#ad7cff" stroke-width="7" opacity=".5" filter="url(#bloom)"/>
+    <use xlink:href="#plate" fill="url(#bottom)" stroke="url(#edge)" stroke-width="2"/>
+    <use xlink:href="#plate" fill="url(#dots)"/>
+    <rect x="9" y="9" width="306" height="206" rx="13" stroke="#9063ff" stroke-opacity=".5"/>
+    <path d="M162 57V164M62 164V112Q62 103 71 103H253Q262 103 262 112V164" stroke="#ac7aff" stroke-width="9" filter="url(#bloom)"/>
+    <path d="M162 57V164M62 164V112Q62 103 71 103H253Q262 103 262 112V164" stroke="#decaff" stroke-width="2.5"/>
+    <use xlink:href="#node" x="162" y="57"/>
+    <use xlink:href="#node" x="62" y="164"/>
+    <use xlink:href="#node" x="262" y="164"/>
+    <rect x="130" y="136" width="64" height="54" rx="11" fill="#8b47ff" filter="url(#halo)"/>
+    <rect x="133" y="141" width="58" height="46" rx="10" fill="#6d29ee" stroke="#b071ff" stroke-width="2"/>
+    <rect x="133" y="135" width="58" height="46" rx="10" fill="url(#action)" stroke="#f7eeff" stroke-width="2"/>
+    <path d="m152 157 7 7 13-14" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M111 179 303 284 583 154V300L303 431 111 325Z" fill="url(#shaft)" opacity=".65"/>
+  <g stroke="#b391ff" stroke-width="1.5" stroke-dasharray="4 6">
+    <path d="M116 182V332M303 276V430M577 166V300"/>
+    <path d="M204 245V388M475 223V344" opacity=".3"/>
+  </g>
+  <g transform="matrix(.9 -.44 .9 .5 101 253)">
+    <use xlink:href="#plate" stroke="#9d77f9" stroke-width="1.1" stroke-dasharray="5 6" fill="#7e53de" fill-opacity=".045"/>
+
+  </g>
+  <use xlink:href="#pin" x="116" y="332"/><use xlink:href="#pin" x="303" y="430"/><use xlink:href="#pin" x="577" y="300"/>
+  <use xlink:href="#pin" x="116" y="254"/><use xlink:href="#pin" x="303" y="354"/><use xlink:href="#pin" x="577" y="222"/>
+  <g transform="matrix(.9 -.44 .9 .5 101 176)">
+    <use xlink:href="#plate" stroke="#8452ff" stroke-width="14" filter="url(#halo)" opacity=".55"/>
+    <use xlink:href="#plate" x="-12" y="12" fill="url(#wall)" stroke="#996cf8" stroke-width="1.5"/>
+    <use xlink:href="#plate" x="-9" y="9" stroke="#b897ff" stroke-width="1" opacity=".6"/>
+    <use xlink:href="#plate" fill="url(#glass)" stroke="url(#edge)" stroke-width="2.4"/>
+    <use xlink:href="#plate" fill="url(#light)"/>
+    <rect x="5" y="5" width="314" height="214" rx="15" stroke="#e2ccff" stroke-opacity=".23" stroke-width="1.3"/>
+    <path d="M3 38H321" stroke="#c4adff" opacity=".53"/>
+    <g fill="#e4d6ff">
+      <circle cx="24" cy="20" r="4.7"/><circle cx="40" cy="20" r="4.7" opacity=".78"/><circle cx="56" cy="20" r="4.7" opacity=".54"/>
+      <rect x="259" y="17" width="43" height="5" rx="2.5" opacity=".66"/>
+      <rect x="79" y="65" width="166" height="10" rx="5" opacity=".75"/>
+      <rect x="105" y="87" width="114" height="6" rx="3" opacity=".42"/>
+    </g>
+    <use xlink:href="#button" fill="#8b4aff" stroke="#7e45ff" stroke-width="20" filter="url(#halo)" opacity=".65"/>
+    <rect x="53" y="114" width="218" height="80" rx="17" stroke="#cfa9ff" stroke-width="2" stroke-dasharray="5 5"/>
+    <use xlink:href="#button" x="-5" y="5" fill="#5020bc" stroke="#bd9cff" stroke-width="2"/>
+    <use xlink:href="#button" fill="url(#action)" stroke="#ebdfff" stroke-width="2"/>
+    <path d="M108 153H182M204 153H222M214 145 222 153 214 161" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(421 176) rotate(-6)">
+    <use xlink:href="#pointer" y="8" stroke="#170e38" stroke-width="6" fill="#170e38" filter="url(#bloom)"/>
+    <use xlink:href="#pointer" y="5" fill="#673acc" stroke="#8654ee" stroke-width="4"/>
+    <use xlink:href="#pointer" fill="url(#cursor)" stroke="white" stroke-width="3"/>
+  </g>
+</svg>
