@@ -678,6 +678,24 @@ test("Stage 4B.1 1-to-1 axe-core Shadow DOM selector-drift deduplication removes
   );
 });
 
+test("axe semantic fingerprints tolerate a newly named shadow host but preserve distinct controls", () => {
+  const violation = (host: string, leaf = "remove") => ({
+    ruleId: "button-name", impact: "critical", description: "Buttons need names",
+    targetSignature: `${host ? "#" + host : "cart-actions"},#${leaf}`,
+    semanticTarget: JSON.stringify(["button", "", ["id", leaf], [host], ""]),
+    htmlSnippet: `<button id="${leaf}"></button>`,
+  });
+  const changes = (before: string, ...after: ReturnType<typeof violation>[]) =>
+    diffTarget(makeTarget({ axeViolations: [violation(before)] }), makeTarget({ axeViolations: after }))
+      .filter(f => f.ruleId === "NEW_AXE_VIOLATION").length;
+  assert.equal(changes("", violation("cart")), 0);
+  assert.equal(changes("cart", violation("")), 0);
+  assert.equal(changes("cart", violation("wishlist")), 1);
+  assert.equal(changes("", violation("cart", "buy")), 1);
+  assert.equal(changes("", violation("cart"), violation("wishlist")), 1);
+  assert.equal(changes("", { ...violation("cart"), impact: "serious" }), 1);
+});
+
 test("Stage 4B.1 remediation: AccName winning source ignores invalid/empty aria-labelledby & <label for>, and enforces fieldset/disabled focusability", async () => {
   // 1A/1B unit checks via normalizeRawAXTree + extractDomMetaFromSnapshot
   const rawAccNodes = normalizeRawAXTree([

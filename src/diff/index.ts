@@ -287,7 +287,6 @@ function filterNewAxeViolations(
 
     const idx = candidates.findIndex((bv, i) => {
       if (used[i] || bv.impact !== hv.impact) return false;
-      if (bv.semanticTarget && hv.semanticTarget) return false;
       const baseIsShadow = bv.targetSignature.includes(",");
       if (baseIsShadow !== headIsShadow) return false;
       if (extractAxeLeafSelector(bv.targetSignature) !== headLeaf) return false;
@@ -295,6 +294,11 @@ function filterNewAxeViolations(
 
       const baseHostId = extractAxeOuterHostId(bv.targetSignature);
       if (baseHostId && headHostId && baseHostId !== headHostId) return false;
+      // Adding or removing an ID on a shadow host changes the scope of the
+      // fingerprint even if the rule, anchored leaf and its markup are identical.
+      // Allow that corroborated fallback only when exactly one host has an ID.
+      if (bv.semanticTarget && hv.semanticTarget &&
+          (!headIsShadow || Boolean(baseHostId) === Boolean(headHostId))) return false;
 
       const baseHtmlId = extractHtmlStableId(bv.htmlSnippet);
       if (baseHtmlId && headHtmlId && baseHtmlId !== headHtmlId) return false;
