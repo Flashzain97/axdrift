@@ -239,30 +239,30 @@
 
   <section id="benchmarks" class="section wrap" aria-labelledby="bench-title">
     <span class="eyebrow">Benchmarks</span>
-    <h2 id="bench-title">What the alpha caught and missed.</h2>
+    <h2 id="bench-title">What changed since the alpha.</h2>
     <div class="evidence">
       <div>
         <h3 id="primer" tabindex="-1">Four dialogs ignored Escape</h3>
         <p>We compared the fixed build of <a href="https://github.com/primer/react/pull/7915">Primer React #7915</a> against the older build, reversing the fix. With focus on Close, the older dialogs stayed open on Escape. Axdrift flagged all four stories with warnings in each of three runs. A separate check confirmed that Enter on Close still worked in all four. These weren’t keyboard traps.</p>
         <p>On those stories, the configured axe check found no new serious or critical violations. A custom Chromium accessibility-tree snapshot comparison found no changes. This was a narrow comparison with a custom baseline, distinct from Playwright ARIA snapshots.</p>
-        <a class="inline" href="https://github.com/Flashzain97/axdrift/blob/033d00e5bd1bfd4b5498e28f38c48133c0783de1/docs/EVALUATION.md#unstable-results-and-false-alarms">Recorded Primer findings <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-up"/></svg></a>
+        <a class="inline" href="https://github.com/Flashzain97/axdrift/blob/f69cd09253426713d0c154fdc06a9b067b4b575d/docs/EVALUATION-0.1.0.md#what-the-figures-mean">Recorded Primer findings <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-up"/></svg></a>
       </div>
       <div>
-        <h3>Repeatability missed the 95% goal</h3>
-        <p>Across 16 selected historical pairs, 857 of 858 captures completed. One picker timed out. The table counts pairs that met each criterion over three runs in both directions, including comparisons against the same build.</p>
+        <h3>Reliable checks agreed on all 16 pairs</h3>
+        <p>In the 0.1.0 release candidate, 858 of 858 captures completed. The 95% target applies to reliable blockers. Each row counts pairs that met its criterion across three runs in both directions and same-build checks.</p>
         <table>
-          <caption class="sr">Final alpha repeatability across 16 pairs</caption>
+          <caption class="sr">Axdrift 0.1.0 repeatability across 16 historical pairs</caption>
           <thead><tr><th scope="col">Criterion</th><th scope="col">Pairs</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Reliable blockers</th><td><span class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="empty"></i></span>15/16</td></tr>
-            <tr><th scope="row">Advisory findings</th><td><span class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="empty"></i><i class="empty"></i></span>14/16</td></tr>
-            <tr><th scope="row">All non-info findings</th><td><span class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></span>13/16</td></tr>
+            <tr><th scope="row">Reliable blockers</th><td><span class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>16/16</td></tr>
+            <tr><th scope="row">Advisory findings</th><td><span class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>16/16</td></tr>
+            <tr><th scope="row">All non-info findings</th><td><span class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="empty"></i><i class="empty"></i></span>14/16</td></tr>
           </tbody>
         </table>
       </div>
     </div>
-    <p class="caution"><strong>Limits of the evidence.</strong> Twelve pairs were reused. On four refactors, both Axdrift and the snapshot baseline produced zero alerts. A changing Spectrum menu triggered false axe-based blockers in three of four same-build comparisons. Axdrift missed an arrow-key change, an overlay race and a subtle border change. This sample cannot establish overall accuracy.</p>
-    <a href="https://github.com/Flashzain97/axdrift/blob/main/docs/EVALUATION.md" class="inline">Read the evaluation and methodology <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-up"/></svg></a>
+    <p class="caution"><strong>Limits of the evidence.</strong> These measurements cover the candidate build. The installation above is the published alpha. We reused all 16 pairs. On an unchanged Spectrum modal, false axe blockers fell from three in four checks to zero. All six open-picker captures completed. On four refactors, both Axdrift and the custom snapshot baseline recorded zero alerts, so the test for strictly lower noise failed. Inconclusive focus checks affected two pairs. The replay missed a hidden-item menu change, a rapid overlay race and a subtle border change. This sample cannot establish overall accuracy.</p>
+    <a href="https://github.com/Flashzain97/axdrift/blob/f69cd09253426713d0c154fdc06a9b067b4b575d/docs/EVALUATION-0.1.0.md" class="inline">Read the evaluation and methodology <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-up"/></svg></a>
   </section>
 
   <section id="faq" class="wrap section split" aria-labelledby="faq-title">
