@@ -20,7 +20,7 @@ The first non-prerelease version keeps the CLI advisory by default. The version 
 
 - Install `axdrift@0.1.0`. The compiled JavaScript supports Node.js 20.0.0 and later. Choose a maintained LTS for production. A sandbox-capable Chromium browser is still required for live pages.
 - Added a serial test entry point and a GitHub Actions matrix including the Node 20 floor, 20.x, 22.x, 24.x and 26.x. There is no automatic publishing workflow.
-- Preserve the [historical evaluation](https://github.com/Flashzain97/axdrift/blob/033d00e5bd1bfd4b5498e28f38c48133c0783de1/docs/EVALUATION.md), including the missed repeatability target and the three false axe blockers in the alpha.
+- The [historical alpha evaluation](https://github.com/Flashzain97/axdrift/blob/033d00e5bd1bfd4b5498e28f38c48133c0783de1/docs/EVALUATION.md) is preserved. The [0.1.0 replay](https://github.com/Flashzain97/axdrift/blob/main/docs/EVALUATION-0.1.0.md) completed 858/858 captures. Reliable and advisory checks each repeated on 16/16 pairs. The broader measure reached 14/16. The strict lower-noise criterion failed on a tie.
 
 ## 0.1.0-alpha.1 · Experimental
 

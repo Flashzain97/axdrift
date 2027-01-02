@@ -4,7 +4,7 @@
 [![MIT license](https://img.shields.io/github/license/Flashzain97/axdrift)](LICENSE)
 [![GitHub Actions verification](https://github.com/Flashzain97/axdrift/actions/workflows/verify.yml/badge.svg)](https://github.com/Flashzain97/axdrift/actions/workflows/verify.yml)
 
-[Source](https://github.com/Flashzain97/axdrift) · [Example report](https://github.com/Flashzain97/axdrift/blob/main/docs/demo.md) · [Evaluation](https://github.com/Flashzain97/axdrift/blob/main/docs/EVALUATION.md) · [Issues](https://github.com/Flashzain97/axdrift/issues)
+[Source](https://github.com/Flashzain97/axdrift) · [Example report](https://github.com/Flashzain97/axdrift/blob/main/docs/demo.md) · [Evaluation](https://github.com/Flashzain97/axdrift/blob/main/docs/EVALUATION-0.1.0.md) · [Issues](https://github.com/Flashzain97/axdrift/issues)
 
 **Catch accessibility regressions between two builds.** A checkout button can look identical after a refactor yet lose its button role. Axdrift compares Storybook previews or matching web routes in Chromium, reads the accessibility tree and checks keyboard behaviour. [Try the interactive examples](https://flashzain97.github.io/axdrift/#demo).
 
@@ -132,10 +132,13 @@ The historical alpha replay used one frozen engine across two Chrome patch versi
 | --- | --- | --- | --- | --- |
 | Original | 858/858 | 16/16 | 16/16 | 14/16 |
 | Final alpha | 857/858 | 15/16 | 14/16 | 13/16 |
+| 0.1.0 | 858/858 | 16/16 | 16/16 | 14/16 |
+
+[Read the 0.1.0 replay and limitations](https://github.com/Flashzain97/axdrift/blob/main/docs/EVALUATION-0.1.0.md). All 16 pairs were reused. The complex Spectrum modal had zero new blockers on four unchanged-build checks. The underlying axe issue was present on every capture. The open picker completed 6/6 captures. The threshold applies to reliable blockers only. The combined research criteria were not met. On four refactors there were 0 non-info findings versus 0 changed snapshots. Equal counts cannot prove less noise.
 
 Across eight selected benign/refactor pairs there were no blockers or warnings in either direction. This does not establish a zero false-positive rate. The source archive includes the intermediate results, individual pairs, timeouts and methodology in `docs/EVALUATION.md` and `docs/evaluation.json`.
 
-Known misses include an arrow-key navigation change, an asynchronous overlay race and a subtle container border contrast change. The default walk sees the initial page state. It cannot explore arbitrary interactions, closed shadow roots, every modal state, animation or assistive-technology behavior. Focus measurements sample pixels and geometry at one viewport in Chromium. Transparent or complex overlays can remain inconclusive.
+Known misses include a hidden-item and right-to-left menu change, an asynchronous overlay race and a subtle container border contrast change. The default walk sees the initial page state. It cannot explore arbitrary interactions, closed shadow roots, every modal state, animation or assistive-technology behavior. Focus measurements sample pixels and geometry at one viewport in Chromium. Transparent or complex overlays can remain inconclusive.
 
 ## CI and privacy
 

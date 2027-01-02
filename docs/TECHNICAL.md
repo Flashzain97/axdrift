@@ -1,6 +1,6 @@
 # Integrating Axdrift
 
-Start with the [four-story walkthrough](../examples/storybook-demo/README.md). See the [sample report](demo.md) or download [the self-contained HTML](demo.html) to inspect it locally. Both are outputs from the bundled fixture. For historical measurements and misses see [Evaluation](EVALUATION.md).
+Start with the [four-story walkthrough](../examples/storybook-demo/README.md). See the [sample report](demo.md) or download [the self-contained HTML](demo.html) to inspect it locally. Both are outputs from the bundled fixture. See the [0.1.0 replay](EVALUATION-0.1.0.md) and [earlier alpha evaluation](EVALUATION.md) for measurements and misses.
 
 ## Compare builds from JavaScript
 
