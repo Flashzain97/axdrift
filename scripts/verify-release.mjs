@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Release Verification & Clean-Environment Tarball Smoke Test for axdrift v0.1.0-alpha.1.
+ * Release verification and clean-install smoke test for Axdrift.
  *
  * Verifies:
  *  1. TypeScript build & full automated test suite pass.
@@ -65,9 +65,13 @@ function runCmd(cmd, args, opts = {}) {
 }
 
 function expectedPayload(requiredFiles) {
-  const sources = fs.readdirSync("src", { recursive: true })
-    .map(file => file.replaceAll("\\", "/"))
-    .filter(file => !file.startsWith("test/") && file.endsWith(".ts"));
+  function collect(dir = "") {
+    return fs.readdirSync(path.join("src", dir), { withFileTypes: true })
+      .flatMap(entry => entry.isDirectory()
+        ? collect(dir + entry.name + "/")
+        : [dir + entry.name]);
+  }
+  const sources = collect().filter(file => !file.startsWith("test/") && file.endsWith(".ts"));
   return ["package.json", ...requiredFiles, ...sources.flatMap(file =>
     [".js", ".d.ts"].map(ext => `dist/${file.slice(0, -3)}${ext}`))].sort();
 }
@@ -112,12 +116,14 @@ function main() {
     "CONTRIBUTING.md",
     "CHANGELOG.md",
     "examples/storybook-demo/README.md",
+    "examples/storybook-demo/sources.json",
     "examples/storybook-demo/base/index.json",
     "examples/storybook-demo/base/iframe.html",
     "examples/storybook-demo/head/index.json",
     "examples/storybook-demo/head/iframe.html",
     "examples/github-actions/axdrift-advisory.yml",
     "examples/github-actions/axdrift-reliable-gate.yml",
+    "examples/github-actions/axdrift-sarif.yml",
   ];
   for (const rel of requiredFiles) {
     assert.ok(fs.existsSync(path.join(ROOT, rel)), `Missing required release file: ${rel}`);
@@ -210,6 +216,7 @@ function main() {
     const mdOut = path.join(reportsDir, "report.md");
     const htmlOut = path.join(reportsDir, "report.html");
     const jsonOut = path.join(reportsDir, "report.json");
+    const sarifOut = path.join(reportsDir, "report.sarif");
 
     console.log("[verify:release] Smoke-testing installed CLI in advisory default mode (exit 0)...");
     const advSmoke = runCmd(process.execPath, [
@@ -226,11 +233,27 @@ function main() {
       htmlOut,
       "--json",
       jsonOut,
+      "--format",
+      "sarif",
+      "--sarif-map",
+      path.join(installedRoot, "examples", "storybook-demo", "sources.json"),
+      "--out",
+      sarifOut,
     ], { cwd: installDir });
     assert.equal(advSmoke.status, 0);
     assert.ok(fs.existsSync(mdOut) && fs.readFileSync(mdOut, "utf8").includes("axdrift Accessibility Regression Report"));
     assert.ok(fs.existsSync(htmlOut) && fs.readFileSync(htmlOut, "utf8").includes("Content-Security-Policy"));
     const diffJson = JSON.parse(fs.readFileSync(jsonOut, "utf8"));
+    const sarif = JSON.parse(fs.readFileSync(sarifOut, "utf8"));
+    assert.equal(sarif.version, "2.1.0");
+    assert.equal(sarif.runs[0].invocations[0].executionSuccessful, true);
+    assert.equal(sarif.runs[0].results.length, diffJson.findings.length);
+    const demoLines = fs.readFileSync(path.join(headDemo, "iframe.html"), "utf8").split(/\r?\n/);
+    for (const result of sarif.runs[0].results) {
+      const loc = result.locations[0].physicalLocation;
+      assert.equal(loc.artifactLocation.uri, "examples/storybook-demo/head/iframe.html");
+      assert.ok(demoLines[loc.region.startLine - 1].includes("root.innerHTML"), "Outdated demo mapping");
+    }
     assert.equal(diffJson.summary.profile, "tiered");
     assert.equal(diffJson.summary.targetsCompared, 4);
     assert.equal(diffJson.summary.incompleteTargetsCount, 0);

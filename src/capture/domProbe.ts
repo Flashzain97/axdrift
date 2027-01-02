@@ -1,4 +1,4 @@
-import type { BackdropDismissalContext, OcclusionKind, Rect } from "../types.js";
+import type { ArrowNavigationCheck, BackdropDismissalContext, OcclusionKind, Rect } from "../types.js";
 import type { IsolatedWorldSession } from "./isolatedWorld.js";
 import {
   COMPOSITE_WIDGET_ROLES,
@@ -89,6 +89,9 @@ export interface ProbeTabbableTarget {
 }
 
 export interface DomProbeApi {
+  listArrowWidgets: () => Pick<ArrowNavigationCheck, "widget" | "role" | "itemCount">[];
+  focusArrowWidget: (index: number) => boolean;
+  readArrowPosition: (index: number) => number | null;
   resetScrollTop: () => void;
   getPageState: () => {
     scrollY: number;
@@ -99,7 +102,6 @@ export interface DomProbeApi {
     inModal: boolean;
   };
   readActiveElement: (expectedModalSig?: string | null) => ProbeElementInfo | null;
-  waitFrameAndReadActive: () => Promise<ProbeElementInfo | null>;
   blurActiveElement: () => void;
   collectClickables: () => {
     totalTabbableCount: number;
@@ -1356,7 +1358,65 @@ function browserProbeFactory(config: ProbeConfig): DomProbeApi {
     return rebuildSignatureIndex().get(signature);
   };
 
+  const memberRoles = new Map<string, string[]>([
+    ["tablist", ["tab"]], ["menu", ["menuitem", "menuitemcheckbox", "menuitemradio"]],
+    ["listbox", ["option"]], ["radiogroup", ["radio"]],
+  ]);
+  const widgets: { root: HTMLElement; entry: HTMLElement; items: Element[] }[] = [];
+  function listArrowWidgets(): ReturnType<DomProbeApi["listArrowWidgets"]> {
+    widgets.length = 0;
+    const all = queryAllComposed();
+    const modal = findActiveModalElement();
+    const results: ReturnType<DomProbeApi["listArrowWidgets"]> = [];
+    for (const root of all) {
+      const role = getExplicitRole(root);
+      const roles = memberRoles.get(role);
+      if (!roles || !(root instanceof HTMLElement) || !isElementVisible(root) ||
+          (modal && !isComposedDescendantOrSame(modal, root))) continue;
+      const state = isDisabledOrInert(root);
+      if (state.isDisabled || state.isInert) continue;
+      const items = all.filter(el => {
+        if (!roles.includes(getEffectiveRole(el))) return false;
+        // Nested menus own their own items. Also walk open shadow roots and slots.
+        let parent = getComposedParent(el);
+        while (parent && parent !== root && !memberRoles.has(getExplicitRole(parent))) {
+          parent = getComposedParent(parent);
+        }
+        return parent === root && isElementVisible(el) && !isDisabledOrInert(el).isInert;
+      });
+      if (items.filter(el => !isDisabledOrInert(el).isDisabled).length < 2) continue;
+      const entry = [root, ...items].find(el => el instanceof HTMLElement && el.tabIndex >= 0 &&
+        !isDisabledOrInert(el).isDisabled && !el.matches(":disabled"));
+      if (!(entry instanceof HTMLElement)) continue;
+      widgets.push({ root, entry, items });
+      const widget = root.getAttribute("data-testid") || getAuthorAriaName(root) ||
+        stableIdFor(root.id) || getComposedTreeIndexPath(root);
+      results.push({ role: role as ArrowNavigationCheck["role"], widget: widget.slice(0, 256), itemCount: items.length });
+      if (results.length >= 12) break;
+    }
+    return results;
+  }
+
   return Object.freeze({
+    listArrowWidgets,
+    focusArrowWidget: (index: number) => {
+      const group = widgets[index];
+      if (!group || !group.entry.isConnected || !isElementVisible(group.entry)) return false;
+      group.entry.focus({ preventScroll: true });
+      return true;
+    },
+    readArrowPosition: (index: number) => {
+      const group = widgets[index];
+      const active = getComposedActiveElement();
+      if (!group || !active || !document.hasFocus() || !group.root.isConnected ||
+          !isComposedDescendantOrSame(group.root, active)) return null;
+      const ref = active.getAttribute("aria-activedescendant");
+      const current = ref ? resolveByIdInRoot(active, ref) : active;
+      if (!current) return null;
+      if (current === group.root && !ref) return -1;
+      const item = group.items.findIndex(el => el.isConnected && isComposedDescendantOrSame(el, current));
+      return item < 0 ? null : item;
+    },
     resetScrollTop: () => {
       window.scrollTo(0, 0);
       cachedPointerNoneOverlays = null;
@@ -1378,86 +1438,6 @@ function browserProbeFactory(config: ProbeConfig): DomProbeApi {
       };
     },
     readActiveElement: (_expectedModalSig?: string | null) => {
-      cachedPointerNoneOverlays = null;
-      const activeModal = findActiveModalElement();
-      const active = getComposedActiveElement();
-      return readElementInfo(active, activeModal);
-    },
-    waitFrameAndReadActive: async () => {
-      await new Promise<void>((r) => requestAnimationFrame(() => r()));
-      const activeEl = getComposedActiveElement();
-      if (activeEl && activeEl !== document.body && activeEl !== document.documentElement) {
-        const candidates: Animation[] = [];
-        const seen = new Set<Animation>();
-        const addAnim = (anim: Animation) => {
-          if (!seen.has(anim)) {
-            seen.add(anim);
-            candidates.push(anim);
-          }
-        };
-        if (typeof activeEl.getAnimations === "function") {
-          try {
-            for (const a of activeEl.getAnimations({ subtree: true })) addAnim(a);
-          } catch {
-            // Ignore getAnimations error
-          }
-        }
-        const root = activeEl.getRootNode();
-        if (root instanceof ShadowRoot && typeof root.getAnimations === "function") {
-          try {
-            for (const a of root.getAnimations()) addAnim(a);
-          } catch {
-            // Ignore getAnimations error
-          }
-        }
-        let anc = getComposedParent(activeEl);
-        let depth = 0;
-        while (anc && depth++ < 4) {
-          const aTag = anc.tagName.toLowerCase();
-          if (aTag === "html" || aTag === "body") break;
-          if (typeof anc.getAnimations === "function") {
-            try {
-              for (const a of anc.getAnimations({ subtree: true })) addAnim(a);
-            } catch {
-              try {
-                for (const a of anc.getAnimations()) addAnim(a);
-              } catch {
-                // Ignore
-              }
-            }
-          }
-          anc = getComposedParent(anc);
-        }
-
-        const finitePending: Animation[] = [];
-        let maxRemainingMs = 0;
-        for (const anim of candidates) {
-          if (anim.playState !== "running" && !anim.pending) continue;
-          const timing = anim.effect?.getComputedTiming?.();
-          if (!timing || timing.iterations === Infinity) continue;
-          const endTime = typeof timing.endTime === "number" ? timing.endTime : Number.NaN;
-          if (!Number.isFinite(endTime) || endTime <= 0 || endTime > 500) continue;
-          const curTime =
-            typeof anim.currentTime === "number" && Number.isFinite(anim.currentTime)
-              ? anim.currentTime
-              : 0;
-          const remaining = endTime - curTime;
-          if (remaining > 1 && remaining <= 500) {
-            finitePending.push(anim);
-            if (remaining > maxRemainingMs) maxRemainingMs = remaining;
-          }
-        }
-
-        if (finitePending.length > 0) {
-          const capMs = Math.min(520, Math.ceil(maxRemainingMs) + 30);
-          await Promise.race([
-            Promise.allSettled(finitePending.map((a) => a.finished.catch(() => undefined))),
-            new Promise<void>((r) => setTimeout(r, capMs)),
-          ]);
-          await new Promise<void>((r) => requestAnimationFrame(() => r()));
-        }
-      }
-
       cachedPointerNoneOverlays = null;
       const activeModal = findActiveModalElement();
       const active = getComposedActiveElement();

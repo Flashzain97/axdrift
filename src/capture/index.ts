@@ -17,7 +17,9 @@ import { discoverStorybookTargets, startStaticServer, type StaticServerHandle } 
 import type { CaptureArtifact, TargetCapture, TargetRenderState, TargetRenderStatus } from "../types.js";
 import { captureNormalizedAXTreeWithMeta } from "./axTree.js";
 import { captureAxeViolations } from "./axe.js";
+import { sourcePath } from "../sourcePath.js";
 import { createIsolatedWorld, type IsolatedWorldSession } from "./isolatedWorld.js";
+import { disableMotion, StabilityTimeout, waitForStability } from "./stability.js";
 import { captureKeyboardBehavior } from "./keyboard.js";
 import {
   DEFAULT_MAX_TAB_STEPS,
@@ -31,6 +33,7 @@ import {
 
 export interface CaptureTargetDescriptor {
   id: string;
+  sourcePath?: string;
   title?: string;
   url: string;
 }
@@ -254,7 +257,7 @@ function installHydrationTrackerInitScript(token: string): void {
   const observer = new _MutationObserver(onMutation);
   const observeRoot = (root: Node) => {
     try {
-      observer.observe(root, { childList: true, subtree: true, attributes: true });
+      observer.observe(root, { childList: true, subtree: true, attributes: true, characterData: true });
     } catch {
       // Ignore unobservable node
     }
@@ -499,24 +502,14 @@ async function waitForHydrationFromNode(
   isStorybook: boolean,
   signal?: AbortSignal,
 ): Promise<{ settled: boolean; storybookError?: boolean; readiness: DomReadinessState }> {
-  // Wait for fonts inside the isolated world (immune to main-world Promise/setTimeout overrides)
-  try {
-    await Promise.race([
-      world.evaluateExpression<void>(
-        "document.fonts && document.fonts.ready ? document.fonts.ready.then(() => undefined) : undefined",
-        true,
-      ),
-      sleepNode(1500),
-    ]);
-  } catch {
-    // Continue cleanly if font readiness errors
-  }
-
+  // Network idle alone does not prove hydration. Follow it with live request,
+  // DOM, font and geometry checks within the same per-story deadline.
+  await page.waitForLoadState("networkidle", { timeout: mountHardCapMs });
+  await disableMotion(world);
   const startedAt = performance.now();
   let steadyDeadline = startedAt + maxWaitMs;
   const mountDeadline = startedAt + mountHardCapMs;
   let emptyIdleSince: number | null = null;
-  let settled = false;
   let lastReadiness: DomReadinessState = { ...EMPTY_READINESS };
 
   while (true) {
@@ -582,8 +575,8 @@ async function waitForHydrationFromNode(
     }
 
     if (evalOk && !st && getActiveRequests() === 0) {
-      settled = true;
-      break;
+      await waitForStability(world, maxWaitMs);
+      return { settled: true, readiness: await readDomReadinessIsolated(world, isStorybook) };
     }
 
     if (st) {
@@ -603,8 +596,16 @@ async function waitForHydrationFromNode(
         st.pendingShortTimers === 0 &&
         quietElapsed >= requiredQuiet
       ) {
-        settled = true;
-        break;
+        await waitForStability(world, maxWaitMs);
+        const final = await page.evaluate(
+          (tok: string) => (window as unknown as Record<string, () => TrackerSnapshot>)[tok]?.(),
+          token,
+        );
+        if (final && final.mutationCount === st.mutationCount &&
+            !final.pendingShortTimers && !final.pendingFetches && !final.pendingXhrs && !getActiveRequests()) {
+          const ready = await readDomReadinessIsolated(world, isStorybook);
+          return { settled: !ready.storybookPreparing, storybookError: ready.storybookError, readiness: ready };
+        }
       }
     }
 
@@ -615,20 +616,7 @@ async function waitForHydrationFromNode(
     return { settled: false, readiness: lastReadiness };
   }
 
-  try {
-    await Promise.race([
-      world.evaluateExpression<void>(
-        "new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r())))",
-        true,
-      ),
-      sleepNode(250),
-    ]);
-  } catch {
-    // Continue if rAF skipped
-  }
-
-  const finalReadiness = await readDomReadinessIsolated(world, isStorybook);
-  return { settled, readiness: finalReadiness };
+  return { settled: false, readiness: lastReadiness };
 }
 
 async function checkBusyAndProgressIsolated(world: IsolatedWorldSession): Promise<boolean> {
@@ -714,7 +702,8 @@ async function captureSingleTarget(
   const abortController = new AbortController();
   const { signal } = abortController;
 
-  const context: BrowserContext = await createDeterministicContext(browser, {
+  let context: BrowserContext | undefined;
+  const openContext = () => createDeterministicContext(browser, {
     allowedHosts: origins,
     allowLoopback,
     allowWebSockets,
@@ -740,9 +729,9 @@ async function captureSingleTarget(
         Promise.allSettled([
           cdp ? cdp.detach().catch(() => {}) : Promise.resolve(),
           page ? page.close().catch(() => {}) : Promise.resolve(),
-          closeDeterministicContext(context),
+          context && closeDeterministicContext(context),
         ]).then(() => undefined),
-        sleepNode(1500),
+        new Promise<void>(resolve => setTimeout(resolve, 1500).unref()),
       ]);
     }
     return cleanupPromise;
@@ -785,7 +774,13 @@ async function captureSingleTarget(
       return res;
     };
 
+    let phase = "navigation";
     try {
+      const current = context = await openContext();
+      if (signal.aborted) {
+        await closeDeterministicContext(current);
+        return abortCapture();
+      }
       page = await context.newPage();
       page.on("pageerror", (err) => {
         if (pageErrors.length < 20) {
@@ -810,8 +805,9 @@ async function captureSingleTarget(
       const isolatedWorld = await createIsolatedWorld(cdp);
       if (signal.aborted) return abortCapture();
 
-      const baseQuietMs = options.settleMs ?? 80;
-      const hardCapMs = Math.min(options.targetTimeoutMs, Math.max(2000, baseQuietMs * 4));
+      phase = "hydration";
+      const baseQuietMs = options.settleMs ?? 100;
+      const hardCapMs = Math.min(options.targetTimeoutMs, Math.max(5000, baseQuietMs * 4));
       const mountHardCapMs = Math.min(
         Math.max(hardCapMs, 15_000),
         Math.max(hardCapMs, options.targetTimeoutMs - 5_000),
@@ -823,7 +819,7 @@ async function captureSingleTarget(
         baseQuietMs,
         hardCapMs,
         mountHardCapMs,
-        () => getActiveRequestCount(context),
+        () => getActiveRequestCount(current),
         options.isStorybook,
         signal,
       );
@@ -844,12 +840,21 @@ async function captureSingleTarget(
         }
       }
 
+      // Skip expensive interaction work on a known bad or unstable render.
+      if (incompleteReasons.length) {
+        const failed = emptyIncompleteCapture(target, Math.round(performance.now() - started),
+          incompleteReasons, errors, maxSteps, options.withAxe, httpStatus);
+        if (blockedRequests.length) failed.blockedRequests = blockedRequests;
+        if (pageErrors.length) failed.pageErrors = pageErrors;
+        return failed;
+      }
       const stillBusy = await checkBusyAndProgressIsolated(isolatedWorld);
       if (signal.aborted) return abortCapture();
       if (stillBusy) {
         incompleteReasons.push("still_aria_busy");
       }
 
+      phase = "snapshot";
       // Extract pristine AX tree and optional axe violations BEFORE Tab/Escape interactions
       const { axNodes, rawAxNodeCount } = await captureNormalizedAXTreeWithMeta(page, cdp);
       if (signal.aborted) return abortCapture();
@@ -858,6 +863,7 @@ async function captureSingleTarget(
         : undefined;
       if (signal.aborted) return abortCapture();
 
+      phase = "interaction";
       const unfocusedFrameA = await captureViewportFrameA(page, cdp);
       if (signal.aborted) return abortCapture();
       const { keyboard, clickables } = await captureKeyboardBehavior(page, {
@@ -907,7 +913,8 @@ async function captureSingleTarget(
         return abortCapture();
       }
       errors.push(err instanceof Error ? err.message : String(err));
-      incompleteReasons.push("navigation_error");
+      const timeout = err instanceof StabilityTimeout || (err instanceof Error && err.name === "TimeoutError");
+      incompleteReasons.push(phase + (timeout ? "_timeout" : "_error"));
       const res = emptyIncompleteCapture(
         target,
         Math.round(performance.now() - started),
@@ -985,7 +992,7 @@ export async function runCapture(options: CaptureOptions): Promise<CaptureArtifa
 
   try {
     let sourceType: "storybook" | "urls" = options.sourceType ?? "urls";
-    let targets: Array<{ id: string; title?: string; url: string }> = [];
+    let targets: CaptureTargetDescriptor[] = [];
 
     if (options.targets && options.targets.length > 0) {
       sourceType = options.sourceType ?? "storybook";
@@ -993,6 +1000,7 @@ export async function runCapture(options: CaptureOptions): Promise<CaptureArtifa
         const parsed = validateTargetUrl(t.url);
         return {
           id: t.id,
+          sourcePath: sourcePath(t.sourcePath),
           ...(t.title ? { title: t.title } : {}),
           url: parsed.toString(),
         };
@@ -1012,6 +1020,7 @@ export async function runCapture(options: CaptureOptions): Promise<CaptureArtifa
       const discovered = await discoverStorybookTargets(baseUrl, options.filter);
       targets = discovered.map((s) => ({
         id: s.id,
+        sourcePath: s.sourcePath,
         title: `${s.title} / ${s.name}`.trim(),
         url: s.url,
       }));
@@ -1050,6 +1059,7 @@ export async function runCapture(options: CaptureOptions): Promise<CaptureArtifa
         isStorybook: sourceType === "storybook",
         staticAssetCache,
       });
+      if (target.sourcePath) targetCapture.sourcePath = target.sourcePath;
       captured.push(targetCapture);
 
       if (options.onTargetCaptured) {

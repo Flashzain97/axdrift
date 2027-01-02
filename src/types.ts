@@ -126,7 +126,19 @@ export interface ClickableElement {
   outsideActiveModal?: boolean;
 }
 
+export interface ArrowNavigationCheck {
+  role: "tablist" | "menu" | "listbox" | "radiogroup";
+  widget: string;
+  key: "ArrowRight" | "ArrowDown";
+  itemCount: number;
+  /** Zero-based member position. -1 denotes the group, null an unresolved focus. */
+  from: number | null;
+  to: number | null;
+}
+
 export interface KeyboardCapture {
+  /** Absent from captures produced before arrow probing was introduced. */
+  arrows?: ArrowNavigationCheck[];
   stops: FocusStop[];
   totalTabbableCount: number;
   maxTabSteps: number;
@@ -144,6 +156,8 @@ export interface AxeViolationFingerprint {
   impact: string;
   description: string;
   targetSignature: string;
+  /** Role, accessible name and stable scope. Raw selector remains available for legacy captures. */
+  semanticTarget?: string;
   htmlSnippet: string;
 }
 
@@ -169,6 +183,8 @@ export type DiffProfile = "strict" | "tiered";
 
 export interface TargetCapture {
   id: string;
+  /** Repository-relative Storybook import path, when available. */
+  sourcePath?: string;
   title?: string;
   url: string;
   durationMs: number;
@@ -211,6 +227,8 @@ export type RuleId =
   | "NEW_KEYBOARD_TRAP"
   | "AMBIGUOUS_FOCUS_CYCLE"
   | "OPEN_DIALOG_ESCAPE_BROKEN"
+  | "ARROW_NAVIGATION_LOST"
+  | "INCONCLUSIVE_ARROW_CHECK"
   | "FOCUS_INDICATOR_LOST"
   | "LOW_CONTRAST_FOCUS_INDICATOR"
   | "CARET_ONLY_FOCUS_INDICATOR"

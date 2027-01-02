@@ -1,4 +1,4 @@
-# Use after the alpha is published. Both commits must contain a reviewed,
+# Both commits must contain a reviewed,
 # self-contained storybook-static/ directory. Never build PR code in this job.
 # This example gates only core checks. Keep axe in the advisory workflow.
 # First compare separate captures of the same build to check rendering stability.
@@ -33,7 +33,7 @@ jobs:
           client="$(mktemp -d "$RUNNER_TEMP/axdrift.XXXXXXXX")"
           cd "$client"
           printf '%s\n' '{"private":true}' > package.json
-          npm install --ignore-scripts --no-audit --no-fund --save-exact axdrift@0.1.0-alpha.1
+          npm install --ignore-scripts --no-audit --no-fund --save-exact axdrift@0.1.0
           test -x /usr/bin/google-chrome
           echo "AXDRIFT_CLIENT=$client" >> "$GITHUB_ENV"
 

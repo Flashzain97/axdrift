@@ -4,7 +4,7 @@ For a non-security issue, [open a report](https://github.com/Flashzain97/axdrift
 
 ## Local setup
 
-Use Node.js 24 or newer, preferably 26, and a sandbox-capable Chromium browser. From a reviewed Axdrift source checkout run
+Use a maintained Node.js LTS, preferably 24 or 26, and a sandbox-capable Chromium browser. Keep the compiled CLI compatible with 20.0.0 and newer. From a reviewed Axdrift source checkout run
 
 ```sh
 npm ci --ignore-scripts
@@ -13,7 +13,7 @@ npm test
 
 If you need a browser, run `node node_modules/playwright-core/cli.js install chromium` after installing dependencies. To choose an existing trusted browser, set `CHROME_PATH` or `PLAYWRIGHT_CHROME_PATH`. Run as a non-root user. Never disable the sandbox to make a check pass.
 
-`npm test` compiles strict TypeScript and runs the Node test suite at concurrency two. The tests include real browser checks with temporary local servers. Keep output out of source and fixture folders. Use `.axdrift-out/` for local reports.
+`npm test` compiles strict TypeScript and runs the Node test suite serially to limit peak browser memory. The tests use temporary local servers. Keep output out of source and fixture folders. Use `.axdrift-out/` for local reports.
 
 ## Making a change
 

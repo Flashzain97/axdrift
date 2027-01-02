@@ -25,6 +25,7 @@ export function classifyDetectorTier(
       return /<main>/i.test(f.summary) ? "reliable" : "advisory";
     case "LANDMARK_LABEL_CHANGED":
     case "DISABLED_FOCUSABILITY_CHANGED":
+    case "ARROW_NAVIGATION_LOST":
     case "FOCUS_INDICATOR_LOST":
     case "LOW_CONTRAST_FOCUS_INDICATOR":
     case "NEW_FOCUS_PARTIAL_OBSCURED":
@@ -37,6 +38,7 @@ export function classifyDetectorTier(
     case "NEW_UNREACHABLE_CLICKABLE":
     case "CARET_ONLY_FOCUS_INDICATOR":
     case "INCONCLUSIVE_FOCUS_CHECK":
+    case "INCONCLUSIVE_ARROW_CHECK":
     case "AMBIGUOUS_FOCUS_CYCLE":
     case "AMBIGUOUS_ALIGNMENT":
     case "TARGET_CAPTURE_ERROR":

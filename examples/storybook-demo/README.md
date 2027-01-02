@@ -1,6 +1,6 @@
 # Four stories to try
 
-Each directory is a tiny static Storybook-compatible preview with a catalog and an iframe. No Storybook installation, build service or external site is required. Use Node.js 24+ and a sandbox-capable Chrome, Edge or Chromium browser.
+Each directory is a tiny static Storybook-compatible preview with a catalog and an iframe. No Storybook installation, build service or external site is required. Use Node.js 20+ (prefer a maintained LTS) and a sandbox-capable Chrome, Edge or Chromium browser.
 
 From the Axdrift source root, install dependencies with `npm ci --ignore-scripts` and compile with `npm run build`. From a local npm installation, change into `node_modules/axdrift` and use the same commands below with the included compiled CLI.
 
@@ -9,6 +9,8 @@ node dist/cli.js diff --base examples/storybook-demo/base --head examples/storyb
 ```
 
 Open `.axdrift-out/demo.html` and look for these findings.
+
+For SARIF, add `--format sarif --sarif-map examples/storybook-demo/sources.json --out .axdrift-out/demo.sarif`. These mappings point to the example lines in Axdrift’s own repository. Supply paths and line numbers from your own checkout before uploading results for your project.
 
 | Story | Change in head | Expected result in the default tiered profile |
 | --- | --- | --- |

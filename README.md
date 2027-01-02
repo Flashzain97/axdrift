@@ -1,23 +1,23 @@
 # Axdrift
 
-[![npm alpha version](https://img.shields.io/npm/v/axdrift/alpha)](https://www.npmjs.com/package/axdrift)
+[![npm version](https://img.shields.io/npm/v/axdrift)](https://www.npmjs.com/package/axdrift)
 [![MIT license](https://img.shields.io/github/license/Flashzain97/axdrift)](LICENSE)
-[![GitHub Actions: Verify Axdrift alpha 1](https://github.com/Flashzain97/axdrift/actions/workflows/verify-alpha.yml/badge.svg)](https://github.com/Flashzain97/axdrift/actions/workflows/verify-alpha.yml)
+[![GitHub Actions verification](https://github.com/Flashzain97/axdrift/actions/workflows/verify.yml/badge.svg)](https://github.com/Flashzain97/axdrift/actions/workflows/verify.yml)
 
 [Source](https://github.com/Flashzain97/axdrift) · [Example report](https://github.com/Flashzain97/axdrift/blob/main/docs/demo.md) · [Evaluation](https://github.com/Flashzain97/axdrift/blob/main/docs/EVALUATION.md) · [Issues](https://github.com/Flashzain97/axdrift/issues)
 
-**Catch accessibility regressions between two builds.** A checkout button can look identical after a refactor yet lose its button role. Axdrift compares Storybook previews or matching web routes in Chromium, reads the accessibility tree, presses Tab and Escape, and reports which stories changed.
+**Catch accessibility regressions between two builds.** A checkout button can look identical after a refactor yet lose its button role. Axdrift compares Storybook previews or matching web routes in Chromium, reads the accessibility tree and checks keyboard behaviour. [Try the interactive examples](https://flashzain97.github.io/axdrift/#demo).
 
-**Experimental alpha.** Axdrift is MIT-licensed and advisory by default. The CLI runs locally, without an account, subscription, model or hosted service. Try it as a review aid first. It does not certify WCAG conformance, reproduce a screen reader or catch every defect.
+**0.1.0 · Advisory by default.** Axdrift is an early-stage MIT-licensed tool. The CLI runs locally without an account, subscription, model or hosted service. Review the evidence before enabling a gate. Some detectors are experimental. A clean comparison cannot certify WCAG conformance or replace assistive-technology testing.
 
 ## Install from npm
 
-Use **Node.js 24 or newer** (26 recommended) and a current sandbox-capable Chrome, Edge or Chromium browser. Run as a non-root user.
+Use **Node.js 20.0.0 or newer** and a current sandbox-capable Chrome, Edge or Chromium browser. Run as a non-root user. Prefer a maintained LTS such as Node 24 or 26. Node 20 is supported for compatibility and has [reached end of life](https://nodejs.org/en/about/previous-releases).
 
-Install [Axdrift 0.1.0-alpha.1 from npm](https://www.npmjs.com/package/axdrift/v/0.1.0-alpha.1) in your project. Pin the exact version to keep future updates explicit.
+Install the pinned [Axdrift package](https://www.npmjs.com/package/axdrift) in your project.
 
 ```sh
-npm install --save-dev --save-exact --ignore-scripts axdrift@0.1.0-alpha.1
+npm install --save-dev --save-exact --ignore-scripts axdrift@0.1.0
 ```
 
 ## Try four stories
@@ -28,7 +28,7 @@ The npm package includes a local demo. From the project where you installed Axdr
 npm exec --offline -- axdrift diff --base node_modules/axdrift/examples/storybook-demo/base --head node_modules/axdrift/examples/storybook-demo/head --with-axe --html .axdrift-out/demo.html
 ```
 
-If you prefer to build from source, extract the source ZIP from the [GitHub prerelease](https://github.com/Flashzain97/axdrift/releases/tag/v0.1.0-alpha.1) and run these commands from its root.
+To build from a reviewed checkout of this repository, run these commands from its root.
 
 ```sh
 npm ci --ignore-scripts
@@ -102,6 +102,22 @@ Use one gate at a time. Strict mode can fail on less reliable heuristics. In the
 
 **Check coverage before drawing conclusions.** Added and removed targets are listed separately. A failed render cannot support a comparison. A shortened keyboard walk can still provide semantic evidence. Review `INCOMPLETE_TRAVERSAL` and consider raising `--max-tab-steps` (default 120, maximum 2,000). Adjust `--target-timeout-ms` for slow rendering (default 30,000, range 1,000–120,000). Ambiguous focus cycles are informational. A noisy visual measurement can be inconclusive on an unchanged build.
 
+## Keyboard and rendering checks
+
+The browser waits for network idle, rendering activity to settle, fonts and stable positions. Capture disables CSS transition and animation durations. A timed-out story is marked incomplete and the batch continues. A continuously updating page may never produce a usable result.
+
+Alongside Tab and Escape, Axdrift tries ArrowRight and ArrowDown in eligible tablists, menus, listboxes and radio groups. It compares DOM focus and resolved `aria-activedescendant` movement. A lost movement is advisory. It cannot exercise every selection, orientation, hidden item, shortcut or interaction sequence. See [technical limits](https://github.com/Flashzain97/axdrift/blob/main/docs/TECHNICAL.md).
+
+## GitHub code scanning
+
+Use `--format sarif` for SARIF 2.1.0 on stdout, or add `--out` to write a file. This example uses the source checkout and its bundled map.
+
+```sh
+node dist/cli.js diff --base examples/storybook-demo/base --head examples/storybook-demo/head --format sarif --sarif-map examples/storybook-demo/sources.json --out .axdrift-out/axdrift.sarif
+```
+
+Supply a JSON object keyed by target ID, for example `{"button--checkout":{"path":"src/Checkout.tsx","line":42}}`. Use a repository-relative path and a real, one-based line in the proposed revision. A safe Storybook `importPath` provides a file hint only. Other unmapped findings have logical locations. GitHub needs a matching changed line to display an inline annotation. See the [opt-in upload example](examples/github-actions/axdrift-sarif.yml) and [GitHub's SARIF requirements](https://docs.github.com/en/code-security/reference/code-scanning/sarif-files/sarif-support).
+
 ## Scope and evidence
 
 Axdrift aligns semantic nodes across versions, so you can compare builds without maintaining an approved snapshot for every story. `--with-axe` adds selected WCAG-tagged serious and critical axe-core results. Matches can be wrong, and an unchanged issue can remain invisible in a regression report. Continue to run single-version checks and test with a keyboard, screen readers and people who use them.
@@ -110,7 +126,7 @@ The preserved Stage 4B.1 evaluation covered 16 selected historical pairs from Gi
 
 Reversing the Primer #7915 fix produced Escape-key **warnings** on four initially open dialog stories. The project's axe comparison recorded no new serious or critical violations there. Its custom serialized Chromium accessibility-tree comparison recorded no change. That comparator differs from Playwright's ARIA snapshot feature. On the four refactors both tools recorded zero alerts, so the predefined goal of strictly lower snapshot noise **failed**. This is evidence for a specific keyboard check, with no general ranking of tools.
 
-The final replay used the same cases and one frozen engine across two Chrome patch versions on Windows. All 16 pairs ran. One picker capture timed out while settling. The optional axe check produced **three false regression blockers on unchanged content** in a dynamic Spectrum overlay. Reliable repeatability missed the 95% target.
+The historical alpha replay used one frozen engine across two Chrome patch versions on Windows. All 16 pairs ran. One picker capture timed out while settling. The optional axe check produced **three false regression blockers on unchanged content** in a dynamic Spectrum overlay. Reliable repeatability missed the 95% target.
 
 | Run | Complete captures | Reliable repeatability | Advisory repeatability | All non-info repeatability |
 | --- | --- | --- | --- | --- |
@@ -129,6 +145,6 @@ Start with the [advisory workflow](examples/github-actions/axdrift-advisory.yml)
 
 Copy an example into `.github/workflows/` only if both commits contain a reviewed `storybook-static/` directory. The examples use the exact PR commits, a fresh hosted runner and its installed Chrome. They do not install project dependencies or build the PR. Adapt the paths and runner to your own trusted build process.
 
-The CLI prints Markdown and appends it to `GITHUB_STEP_SUMMARY` when set. Use `--no-step-summary` to opt out. Keep all reports private if the page contains private data. Avoid extra network grants. `--allow-hosts` adds comma-separated hosts or host-and-port entries. `--no-asset-cache` disables the capture-scoped static cache.
+The CLI prints Markdown by default and appends a Markdown report to `GITHUB_STEP_SUMMARY` when set. Use `--no-step-summary` to opt out. Keep all reports private if the page contains private data. Avoid extra network grants. `--allow-hosts` adds comma-separated hosts or host-and-port entries. `--no-asset-cache` disables the capture-scoped static cache.
 
 See the [release notes](CHANGELOG.md), [contribution guide](CONTRIBUTING.md), [MIT license](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).

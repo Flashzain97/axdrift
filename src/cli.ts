@@ -15,7 +15,9 @@ import { diffCaptures, hasUsableCapture } from "./diff/index.js";
 import { noUsableComparison } from "./report/status.js";
 import { renderHtmlReport } from "./report/html.js";
 import { renderMarkdownReport } from "./report/markdown.js";
-import type { CaptureArtifact, DiffProfile, DiffResult } from "./types.js";
+import { parseSourceMap, renderSarifReport } from "./report/sarif.js";
+import { sourcePath } from "./sourcePath.js";
+import type { CaptureArtifact, DiffProfile, DiffResult, TargetCapture } from "./types.js";
 
 const BOOLEAN_CLI_FLAGS = new Set([
   "help",
@@ -29,6 +31,8 @@ const VALUE_CLI_FLAGS = new Set([
   "storybook",
   "urls",
   "out",
+  "format",
+  "sarif-map",
   "base",
   "head",
   "filter",
@@ -59,8 +63,8 @@ export function parseArgs(argv: string[]): { command: string; flags: Record<stri
       throw new Error(`Unknown CLI flag "--${key}". Run "axdrift help" for valid flags.`);
     }
     if (Object.hasOwn(flags, key)) throw new Error(`Duplicate flag "--${key}".`);
-    if ((command === "diff" && ["storybook", "out"].includes(key)) ||
-        (command === "capture" && ["base", "head", "markdown", "html", "json", "profile", "fail-on-reliable", "no-step-summary"].includes(key))) {
+    if ((command === "diff" && key === "storybook") ||
+        (command === "capture" && ["base", "head", "markdown", "html", "json", "profile", "format", "sarif-map", "fail-on-reliable", "no-step-summary"].includes(key))) {
       throw new Error(`Flag "--${key}" does not apply to ${command}.`);
     }
 
@@ -81,6 +85,17 @@ export function parseArgs(argv: string[]): { command: string; flags: Record<stri
   }
   if (flags["urls"] && (flags["storybook"] || flags["filter"])) {
     throw new Error("--urls cannot be combined with --storybook or --filter.");
+  }
+  if (command === "diff") {
+    if (flags.format !== undefined && flags.format !== "sarif" && flags.format !== "markdown") {
+      throw new Error("Expected --format sarif or --format markdown.");
+    }
+    if ((flags.out || flags["sarif-map"]) && flags.format !== "sarif") {
+      throw new Error("On diff, --out and --sarif-map require --format sarif.");
+    }
+    const paths = ["out", "html", "json", "markdown"].map(key => strFlag(flags, key))
+      .filter((file): file is string => !!file).map(file => path.resolve(file));
+    if (new Set(paths).size !== paths.length) throw new Error("Choose separate report output paths.");
   }
   if (flags["fail-on-reliable"] && parseDiffProfile(strFlag(flags, "profile")) === "strict") {
     throw new Error("--fail-on-reliable requires the tiered profile.");
@@ -270,6 +285,9 @@ export function validateCaptureArtifact(raw: unknown, sourceLabel = "capture art
     }
     if (seenTargets.has(tObj["id"])) throw new Error(`Duplicate target ID in ${sourceLabel}.`);
     seenTargets.add(tObj["id"]);
+    if (tObj["sourcePath"] !== undefined && !sourcePath(tObj["sourcePath"])) {
+      throw new Error("Invalid repository-relative source path.");
+    }
     if (tObj["completeness"] !== "complete" && tObj["completeness"] !== "incomplete") {
       throw new Error(`Invalid ${sourceLabel}: targets[${i}].completeness must be "complete" or "incomplete".`);
     }
@@ -342,6 +360,8 @@ export function validateCaptureArtifact(raw: unknown, sourceLabel = "capture art
           (av["impact"] !== "serious" && av["impact"] !== "critical") ||
           typeof av["description"] !== "string" ||
           typeof av["htmlSnippet"] !== "string" ||
+          (av["semanticTarget"] !== undefined &&
+            (typeof av["semanticTarget"] !== "string" || !av["semanticTarget"].length || av["semanticTarget"].length > 2048)) ||
           typeof av["targetSignature"] !== "string"
         ) {
           throw new Error(`Invalid ${sourceLabel}: targets[${i}].axeViolations contains malformed entry.`);
@@ -442,6 +462,22 @@ export function validateCaptureArtifact(raw: unknown, sourceLabel = "capture art
         }
       }
     }
+    const arrows = kbObj["arrows"];
+    if (arrows !== undefined) {
+      if (!Array.isArray(arrows) || arrows.length > 24) throw new Error("Invalid arrow check count.");
+      for (const a of arrows) {
+        if (!isPlainObject(a) || typeof a["role"] !== "string" ||
+            !["tablist", "menu", "listbox", "radiogroup"].includes(a["role"]) ||
+            typeof a["widget"] !== "string" || !a["widget"].trim() || a["widget"].length > 256 ||
+            (a["key"] !== "ArrowRight" && a["key"] !== "ArrowDown") ||
+            typeof a["itemCount"] !== "number" || !Number.isInteger(a["itemCount"]) ||
+            a["itemCount"] < 2 || a["itemCount"] > 25_000) throw new Error("Invalid arrow navigation check.");
+        for (const pos of [a["from"], a["to"]]) {
+          if (pos !== null && (typeof pos !== "number" || !Number.isInteger(pos) ||
+              pos < -1 || pos >= a["itemCount"])) throw new Error("Invalid arrow navigation position.");
+        }
+      }
+    }
     for (const dlg of kbObj["openDialogs"]) {
       if (
         !isPlainObject(dlg) ||
@@ -497,6 +533,13 @@ function singleLine(value: string): string {
     .replaceAll("##[", "# #[").slice(0, 2048);
 }
 
+function warnIncomplete(target: TargetCapture, index: number, total: number): void {
+  if (target.completeness === "complete") return;
+  const reason = singleLine(target.incompleteReasons.join(", ") || "insufficient evidence");
+  const id = singleLine(target.id.split(/[?#]/, 1)[0]).slice(0, 160);
+  console.error(`axdrift warning [${index + 1}/${total}] ${id} incomplete (${reason}).`);
+}
+
 async function resolveCaptureInput(
   input: string,
   opts: {
@@ -534,6 +577,7 @@ async function resolveCaptureInput(
   if (opts.mode === "storybook") {
     return runCapture({
       storybook: input,
+      onTargetCaptured: warnIncomplete,
       filter: opts.filter,
       withAxe: opts.withAxe,
       executablePath: opts.executablePath,
@@ -545,6 +589,7 @@ async function resolveCaptureInput(
   }
   return runCapture({
     urls: parseList(input, "URLs"),
+    onTargetCaptured: warnIncomplete,
     withAxe: opts.withAxe,
     executablePath: opts.executablePath,
     maxTabSteps: opts.maxTabSteps,
@@ -572,6 +617,9 @@ async function main(): Promise<void> {
         "  axdrift capture (--storybook <dir|url> | --urls <u1,u2>) --out <capture.json> [--filter <regex>] [--allow-hosts <h1,h2>] [--target-timeout-ms <ms>] [--with-axe] [--max-tab-steps <n>] [--no-asset-cache]",
         "  axdrift diff --base <dir|url|capture.json> --head <dir|url|capture.json> [--urls] [--filter <regex>] [--allow-hosts <h1,h2>] [--target-timeout-ms <ms>] [--with-axe] [--max-tab-steps <n>] [--no-asset-cache] [--profile <tiered|strict>] [--fail-on-reliable] [--markdown <file>] [--html <file>] [--json <file>]",
         "",
+        "SARIF: add --format sarif [--out results.sarif] [--sarif-map locations.json] to diff.",
+        "  Without --out, SARIF is written to stdout. Supply repository paths and lines for inline annotations.",
+        "",
         "Defaults:",
         "  diff is advisory-first. Use --fail-on-reliable to exit 1 on reliable blockers, or --profile strict for all raw blockers.",
         "  Exit 2 means an input or runtime error, or no usable comparisons. Inspect incomplete results even on exit 0.",
@@ -597,6 +645,7 @@ async function main(): Promise<void> {
     }
     const artifact = await runCapture({
       storybook,
+      onTargetCaptured: warnIncomplete,
       urls: urlsRaw ? parseList(urlsRaw, "--urls") : undefined,
       filter: strFlag(flags, "filter"),
       withAxe: boolFlag(flags, "with-axe"),
@@ -636,6 +685,12 @@ async function main(): Promise<void> {
       enableStaticAssetCache: !boolFlag(flags, "no-asset-cache"),
     } as const;
 
+    const mapFile = strFlag(flags, "sarif-map");
+    if (mapFile) {
+      const stat = fs.statSync(mapFile);
+      if (!stat.isFile() || stat.size > 2 * 1024 * 1024) throw new Error("Expected a regular SARIF map up to 2 MiB.");
+    }
+    const sources = parseSourceMap(mapFile ? JSON.parse(fs.readFileSync(mapFile, "utf8")) : {});
     const baseArtifact = await resolveCaptureInput(baseInput, opts);
     const headArtifact = await resolveCaptureInput(headInput, opts);
     if (baseArtifact.sourceType !== headArtifact.sourceType) {
@@ -644,7 +699,19 @@ async function main(): Promise<void> {
     const result = diffCaptures(baseArtifact, headArtifact, { profile, comparedAt: new Date().toISOString() });
 
     const md = renderMarkdownReport(result, { failOnReliable });
-    console.log(md);
+    if (flags.format === "sarif") {
+      for (const target of headArtifact.targets) {
+        if (target.sourcePath && !sources.has(target.id)) sources.set(target.id, { path: target.sourcePath });
+      }
+      const unmapped = result.findings.filter(f => !sources.get(f.targetId)?.line).length;
+      if (unmapped) console.error(`axdrift warning: ${unmapped} finding(s) lack a source line. Use --sarif-map for inline annotations.`);
+      const sarif = renderSarifReport(result, { sources, failOnReliable });
+      const output = strFlag(flags, "out");
+      if (output) writeOut(output, sarif + "\n");
+      else console.log(sarif);
+    } else {
+      console.log(md);
+    }
 
     writeOut(strFlag(flags, "markdown"), md);
     const stepSummaryPath = process.env["GITHUB_STEP_SUMMARY"];

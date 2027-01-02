@@ -128,6 +128,7 @@ export function isVolatileId(rawId: string | null | undefined): boolean {
   const trimmed = rawId.trim();
   if (!trimmed) return false;
   if (/^:[rR][a-z0-9_-]+:$/i.test(trimmed)) return true;
+  if (/^(?:_r_[a-z0-9]+_|react-aria[-_:]|react-select-\d+-|:r[a-z0-9]+:|headlessui-[\w-]+-\d+$)/i.test(trimmed)) return true;
   if (/^(radix|mui|headlessui|chakra|downshift|ariakit)[_-]?:[a-z0-9:_-]+$/i.test(trimmed)) return true;
   if (/radix-[:a-z0-9_-]+/i.test(trimmed)) return true;
   if (/[0-9a-f]{8}-[0-9a-f]{4}/i.test(trimmed)) return true;

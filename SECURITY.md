@@ -6,7 +6,7 @@ Axdrift runs JavaScript from the pages it inspects. A static Storybook can conta
 
 Open the [Axdrift security page](https://github.com/Flashzain97/axdrift/security) and choose **Report a vulnerability** if available. Use [GitHub private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately). If the private button is absent, request a private channel without posting technical details.
 
-Include the Axdrift, Node, OS and browser versions, the affected feature, potential impact and a small sanitized local reproduction. Remove tokens, personal data, screenshots of private pages and real endpoints. Test only systems you own or have permission to test. During the alpha, fixes target the newest alpha release. No support time is guaranteed.
+Include the Axdrift, Node, OS and browser versions, the affected feature, potential impact and a small sanitized local reproduction. Remove tokens, personal data, screenshots of private pages and real endpoints. Test only systems you own or have permission to test. Fixes target the current release. Prefer a maintained Node.js LTS and an up-to-date browser. No support time is guaranteed.
 
 ## Boundaries
 
@@ -22,6 +22,12 @@ Include the Axdrift, Node, OS and browser versions, the affected feature, potent
 The default budget is 30 seconds and 120 Tab steps **per target**. The CLI accepts 1,000–120,000 ms and 1–2,000 steps. A catalog response is limited to 10 MiB with a 10-second HTTP deadline after DNS resolution. A selection is limited to 5,000 targets. A saved capture input is limited to 50 MiB. Individual per-target lists such as AX nodes, clickables and axe findings are capped at 2,000 entries on import. A large live capture can exceed the import limits. Split large suites with `--filter` before capturing.
 
 Playwright may buffer response bodies before Axdrift can enforce its 25 MiB check. DNS, browser startup, page scripts, large captures, complex alignment and report generation consume additional resources. Use trusted filters, small batches, a job deadline and OS memory, CPU, disk and network limits. Treat an incomplete report as a request for investigation.
+
+## Report visibility
+
+The CLI can press ArrowRight and ArrowDown in addition to Tab and Escape. Selecting a radio, switching a tab or moving keyboard focus may change state. Use synthetic data with no destructive actions.
+
+SARIF can include story names, accessible text, source locations and error details. Review the report and the code scanning audience before uploading it. A map contains repository paths and line numbers. The reporter treats these as data and never reads those paths. Keep reports out of public logs if the underlying information is private.
 
 ## Continuous integration
 

@@ -1,0 +1,6 @@
+{
+  "button--checkout": { "path": "examples/storybook-demo/head/iframe.html", "line": 40 },
+  "dialog--confirm-modal": { "path": "examples/storybook-demo/head/iframe.html", "line": 43 },
+  "banner--announcement": { "path": "examples/storybook-demo/head/iframe.html", "line": 46 },
+  "card--refactor-benign": { "path": "examples/storybook-demo/head/iframe.html", "line": 49 }
+}

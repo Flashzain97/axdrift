@@ -1,0 +1,93 @@
+# Optional for reviewed same-repository PRs. Copy to .github/workflows/.
+# Both revisions need a self-contained storybook-static/. The head revision
+# needs an axdrift-sources.json map with real, one-based source lines.
+name: Axdrift code scanning
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      report: ${{ steps.compare.outputs.report }}
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Install the checker outside both previews
+        run: |
+          set -euo pipefail
+          client="$(mktemp -d "$RUNNER_TEMP/axdrift.XXXXXXXX")"
+          cd "$client"
+          printf '%s\n' '{"private":true}' > package.json
+          npm install --ignore-scripts --no-audit --no-fund --save-exact axdrift@0.1.0
+          echo "AXDRIFT_CLIENT=$client" >> "$GITHUB_ENV"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+          path: before
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /storybook-static/
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          path: after
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /storybook-static/
+            /axdrift-sources.json
+      - id: compare
+        name: Compare previews with no write permission or repository scripts
+        run: |
+          set -euo pipefail
+          test -x /usr/bin/google-chrome
+          for dir in before/storybook-static after/storybook-static; do
+            test -d "$dir" && test ! -L "$dir" || exit 2
+            test -z "$(find -P "$dir" ! -type f ! -type d -print -quit)" || exit 2
+          done
+          test -f after/axdrift-sources.json && test ! -L after/axdrift-sources.json || exit 2
+          cd "$AXDRIFT_CLIENT"
+          node node_modules/axdrift/dist/cli.js diff --format sarif --no-step-summary \
+            --executable-path /usr/bin/google-chrome \
+            --base "$GITHUB_WORKSPACE/before/storybook-static" \
+            --head "$GITHUB_WORKSPACE/after/storybook-static" \
+            --sarif-map "$GITHUB_WORKSPACE/after/axdrift-sources.json" --out result.sarif
+          # Refuse partial coverage, missing locations and oversized reports.
+          jq -e '.runs[0] | .invocations[0].executionSuccessful and
+            (.properties | .incompleteTargets == 0 and .targetsAdded == 0 and .targetsRemoved == 0) and
+            all(.results[]; .locations[0].physicalLocation.region.startLine != null)' result.sarif >/dev/null
+          test "$(wc -c < result.sarif)" -le 70000 || { echo "Report too large for job output" >&2; exit 2; }
+          printf 'report=%s\n' "$(base64 -w0 result.sarif)" >> "$GITHUB_OUTPUT"
+
+  upload:
+    needs: compare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Read small report as data
+        env:
+          AXDRIFT_REPORT: ${{ needs.compare.outputs.report }}
+        run: |
+          set -euo pipefail
+          test -n "$AXDRIFT_REPORT"
+          test -z "$(find -P . -type l -print -quit)" || exit 2
+          printf '%s' "$AXDRIFT_REPORT" | base64 -d > "$RUNNER_TEMP/axdrift.sarif"
+          jq -e '.version == "2.1.0"' "$RUNNER_TEMP/axdrift.sarif" >/dev/null
+      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          sarif_file: ${{ runner.temp }}/axdrift.sarif
+          category: axdrift

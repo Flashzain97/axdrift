@@ -4,6 +4,7 @@ import fs from "node:fs";
 import net from "node:net";
 import path from "node:path";
 import type dns from "node:dns";
+import { sourcePath } from "./sourcePath.js";
 import {
   FETCH_TIMEOUT_MS,
   MAX_CAPTURE_TARGETS,
@@ -38,6 +39,7 @@ export interface StaticServerHandle {
 
 export interface StorybookTarget {
   id: string;
+  sourcePath?: string;
   title: string;
   name: string;
   url: string;
@@ -374,6 +376,7 @@ export async function startStaticServer(rootDir: string): Promise<StaticServerHa
 
 interface RawStoryEntry {
   id?: string;
+  importPath?: string;
   title?: string;
   name?: string;
   type?: string;
@@ -557,8 +560,10 @@ export async function discoverStorybookTargets(
       throw new Error(`More than ${MAX_CAPTURE_TARGETS} matching stories. Narrow the --filter selection.`);
     }
     selected.add(id);
+    const source = sourcePath(entry.importPath);
     targets.push({
       id,
+      ...(source ? { sourcePath: source } : {}),
       title,
       name,
       url: `${normalizedBase}/iframe.html?id=${encodeURIComponent(id)}&viewMode=story`,

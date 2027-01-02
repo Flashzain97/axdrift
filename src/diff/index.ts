@@ -244,7 +244,8 @@ function filterNewAxeViolations(
 
   const remainingHead: AxeViolationFingerprint[] = [];
 
-  // Pass 1: exact 1-to-1 targetSignature consumption
+  // Prefer computed semantics, consuming each instance only once. Retain
+  // selector matching for older artifacts and nodes axe cannot resolve.
   for (const hv of headViolations) {
     const candidates = byRule.get(hv.ruleId);
     const used = usedByRule.get(hv.ruleId);
@@ -252,9 +253,10 @@ function filterNewAxeViolations(
       remainingHead.push(hv);
       continue;
     }
-    const idx = candidates.findIndex(
-      (bv, i) => !used[i] && bv.targetSignature === hv.targetSignature,
-    );
+    const idx = candidates.findIndex((bv, i) => !used[i] && bv.impact === hv.impact &&
+      (bv.semanticTarget && hv.semanticTarget
+        ? bv.semanticTarget === hv.semanticTarget
+        : bv.targetSignature === hv.targetSignature));
     if (idx !== -1) {
       used[idx] = true;
     } else {
@@ -285,6 +287,7 @@ function filterNewAxeViolations(
 
     const idx = candidates.findIndex((bv, i) => {
       if (used[i] || bv.impact !== hv.impact) return false;
+      if (bv.semanticTarget && hv.semanticTarget) return false;
       const baseIsShadow = bv.targetSignature.includes(",");
       if (baseIsShadow !== headIsShadow) return false;
       if (extractAxeLeafSelector(bv.targetSignature) !== headLeaf) return false;
@@ -947,6 +950,40 @@ export function diffTarget(base: TargetCapture, head: TargetCapture): DiffFindin
     }
   }
 
+  // Compare behaviour, not author-supplied descendant IDs. A key that did
+  // nothing in both builds is not a new regression (for example a vertical menu).
+  const before = base.keyboard.arrows;
+  const after = head.keyboard.arrows;
+  if (before && after) {
+    const considered = new Set<string>();
+    for (const prior of before) {
+      const { widget, role, key } = prior;
+      const identity = JSON.stringify([role, widget, key]);
+      if (considered.has(identity)) continue;
+      considered.add(identity);
+      const same = (v: typeof prior) => v.widget === widget && v.role === role && v.key === key;
+      const matches = after.filter(same);
+      const next = matches[0];
+      const label = `${role} "${widget}"`;
+      if (before.filter(same).length !== 1 || matches.length !== 1 ||
+          !next || prior.from === null || prior.to === null || next.to === null ||
+          next.from !== prior.from || next.itemCount !== prior.itemCount) {
+        findings.push({ targetId, ruleId: "INCONCLUSIVE_ARROW_CHECK", severity: "inconclusive",
+          summary: `Cannot compare ${key} in ${label}`,
+          details: "Missing, ambiguous or changed widget, focus position or item count. Check manually." });
+      } else if (prior.from !== prior.to && next.from === next.to) {
+        findings.push({ targetId, ruleId: "ARROW_NAVIGATION_LOST", severity: "warning",
+          summary: `${key} no longer moves focus in ${label}`,
+          details: "Neither DOM focus nor the active descendant advanced. Check the intended orientation and boundary behaviour.",
+          baseSnippet: `${prior.from} → ${prior.to}`, headSnippet: `${next.from} → ${next.to}` });
+      }
+    }
+  } else if (before?.length || after?.length) {
+    findings.push({ targetId, ruleId: "INCONCLUSIVE_ARROW_CHECK", severity: "inconclusive",
+      summary: "Only one capture includes arrow-key evidence.",
+      details: "Recapture both builds with the same version of Axdrift." });
+  }
+
   // 11. Optional axe-core regression delta (with 1-to-1 Shadow DOM / wrapper selector-drift deduplication)
   if (base.axeViolations && head.axeViolations) {
     const newViolations = filterNewAxeViolations(base.axeViolations, head.axeViolations);
@@ -955,7 +992,7 @@ export function diffTarget(base: TargetCapture, head: TargetCapture): DiffFindin
         ruleId: "NEW_AXE_VIOLATION",
         severity: "blocking",
         targetId,
-        summary: `New ${hv.impact} axe-core rule "${hv.ruleId}" on ${hv.targetSignature}`,
+        summary: `New ${hv.impact} axe-core rule "${hv.ruleId}" on ${hv.semanticTarget ?? hv.targetSignature}`,
         details: hv.description,
         headSnippet: hv.htmlSnippet,
       });

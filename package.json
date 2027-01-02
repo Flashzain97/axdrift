@@ -1,6 +1,6 @@
 {
   "name": "axdrift",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0",
   "description": "Compare Storybook builds or web pages for accessibility regressions in semantics, keyboard navigation and focus.",
   "type": "module",
   "license": "MIT",
@@ -8,15 +8,15 @@
     "type": "git",
     "url": "git+https://github.com/Flashzain97/axdrift.git"
   },
-  "homepage": "https://github.com/Flashzain97/axdrift#readme",
+  "homepage": "https://flashzain97.github.io/axdrift/",
   "bugs": {
     "url": "https://github.com/Flashzain97/axdrift/issues"
   },
   "engines": {
-    "node": ">=24.0.0"
+    "node": ">=20.0.0"
   },
   "publishConfig": {
-    "tag": "alpha",
+    "tag": "latest",
     "access": "public"
   },
   "types": "./dist/index.d.ts",
@@ -45,6 +45,7 @@
     "CHANGELOG.md",
     "examples/github-actions/*.yml",
     "examples/storybook-demo/README.md",
+    "examples/storybook-demo/sources.json",
     "examples/storybook-demo/base/iframe.html",
     "examples/storybook-demo/base/index.json",
     "examples/storybook-demo/head/iframe.html",
@@ -62,7 +63,7 @@
   ],
   "scripts": {
     "build": "tsc",
-    "test": "npm run build && node --test --test-concurrency=2 dist/test/*.test.js",
+    "test": "npm run build && node --test --test-reporter=tap scripts/suite.mjs",
     "verify:release": "node scripts/verify-release.mjs"
   },
   "dependencies": {

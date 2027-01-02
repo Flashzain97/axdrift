@@ -1,5 +1,6 @@
 import type { CDPSession, Page } from "playwright-core";
 import type {
+  ArrowNavigationCheck,
   ClickableElement,
   CycleKind,
   FocusIndicatorMetrics,
@@ -22,6 +23,7 @@ import {
   decodePng,
   type DecodedPng,
 } from "./focusVisual.js";
+import { waitForStability } from "./stability.js";
 import { createIsolatedWorld, type IsolatedWorldSession } from "./isolatedWorld.js";
 import {
   DEFAULT_MAX_TAB_STEPS,
@@ -223,9 +225,32 @@ function packPass2Bands(
   return bands;
 }
 
+async function probeArrows(page: Page, probe: IsolatedDomProbe, world: IsolatedWorldSession,
+  signal?: AbortSignal): Promise<ArrowNavigationCheck[]> {
+  const widgets = await probe.call("listArrowWidgets");
+  const checks: ArrowNavigationCheck[] = [];
+  for (const [index, group] of widgets.entries()) {
+    for (const key of ["ArrowRight", "ArrowDown"] as const) {
+      if (signal?.aborted) throw new Error("capture_timeout");
+      const focused = await probe.call("focusArrowWidget", index);
+      if (focused) await waitForStability(world);
+      const from = focused ? await probe.call("readArrowPosition", index) : null;
+      let to: number | null = null;
+      if (from !== null) {
+        await page.keyboard.press(key);
+        await waitForStability(world);
+        to = await probe.call("readArrowPosition", index);
+      }
+      checks.push({ ...group, key, from, to });
+    }
+  }
+  return checks;
+}
+
 async function checkOpenDialogsViaProbe(
   page: Page,
   probe: IsolatedDomProbe,
+  world: IsolatedWorldSession,
   signal?: AbortSignal,
 ): Promise<OpenDialogCheck[]> {
   const dialogs = await probe.call("checkOpenDialogs");
@@ -256,6 +281,7 @@ async function checkOpenDialogsViaProbe(
         throw new Error("capture_timeout");
       }
       await page.keyboard.press("Tab");
+      await waitForStability(world);
       const stillInside = await probe.call("isActiveInsideDialog", dlg.signature);
       if (!stillInside) {
         tabContained = false;
@@ -265,9 +291,12 @@ async function checkOpenDialogsViaProbe(
 
     // Exercise Escape from a control inside the dialog, even after Tab
     // reached browser chrome or another part of the document.
-    if (focusInfo.insideCount > 0) await probe.call("focusFirstTabbableInDialog", dlg.signature);
+    if (focusInfo.insideCount > 0) {
+      await probe.call("focusFirstTabbableInDialog", dlg.signature);
+      await waitForStability(world);
+    }
     await page.keyboard.press("Escape");
-    await page.waitForTimeout(80);
+    await waitForStability(world);
 
     const escapeDismissedOrExited = await probe.call(
       "checkDialogAfterEscape",
@@ -286,10 +315,6 @@ async function checkOpenDialogsViaProbe(
   }
 
   return results;
-}
-
-async function waitNextAnimationFrame(world: IsolatedWorldSession): Promise<void> {
-  await world.evaluateExpression<void>("new Promise(r => requestAnimationFrame(() => r()))", true);
 }
 
 export async function captureKeyboardBehavior(
@@ -324,20 +349,8 @@ export async function captureKeyboardBehavior(
       preWalkBySig.set(c.signature, c);
     }
 
-    let frameABuf: Buffer;
-    let frameATime: number;
-    if (options.unfocusedFrameA) {
-      frameABuf = options.unfocusedFrameA.buffer;
-      frameATime = options.unfocusedFrameA.capturedAtMs;
-    } else {
-      frameABuf = await captureViewportPng(page, cdp);
-      frameATime = performance.now();
-    }
-
-    const elapsedSinceA = performance.now() - frameATime;
-    if (elapsedSinceA < 65) {
-      await page.waitForTimeout(Math.ceil(65 - elapsedSinceA));
-    }
+    const frameABuf = options.unfocusedFrameA?.buffer ?? await captureViewportPng(page, cdp);
+    await waitForStability(world);
     const frameBBuf = await captureViewportPng(page, cdp);
 
     const unfocusedImgA = decodePng(frameABuf);
@@ -392,7 +405,8 @@ export async function captureKeyboardBehavior(
       await page.keyboard.press("Tab");
       stepsExecuted += 1;
 
-      const snap: ProbeElementInfo | null = await probe.call("waitFrameAndReadActive");
+      await waitForStability(world);
+      const snap: ProbeElementInfo | null = await probe.call("readActiveElement");
 
       if (!snap) {
         consecutiveBodyHits += 1;
@@ -430,7 +444,8 @@ export async function captureKeyboardBehavior(
           cycleKind = "normal_wrap";
         } else {
           await page.keyboard.press("Shift+Tab");
-          const afterShift = await probe.call("waitFrameAndReadActive");
+          await waitForStability(world);
+          const afterShift = await probe.call("readActiveElement");
           const escapedViaShiftTab = !afterShift || !uniqueInCycle.has(afterShift.signature);
 
           if (escapedViaShiftTab && cycleStops[0]) {
@@ -438,7 +453,8 @@ export async function captureKeyboardBehavior(
           }
 
           await page.keyboard.press("Escape");
-          const afterEsc = await probe.call("waitFrameAndReadActive");
+          await waitForStability(world);
+          const afterEsc = await probe.call("readActiveElement");
           const escapedViaEscape = !afterEsc || !uniqueInCycle.has(afterEsc.signature);
 
           // Focus sentinels can route Tab back to a working Close button.
@@ -604,7 +620,7 @@ export async function captureKeyboardBehavior(
     // PASS 2: 720px viewport-band batched background capture ONLY for deferred stops
     if (deferredStops.length > 0) {
       await probe.call("blurActiveElement");
-      await waitNextAnimationFrame(world);
+      await waitForStability(world);
       const pageState = await probe.call("getPageState");
       const maxScrollY = Math.max(0, pageState.scrollHeight - pageState.viewportHeight);
       const bands = packPass2Bands(deferredStops, maxScrollY);
@@ -614,7 +630,7 @@ export async function captureKeyboardBehavior(
           throw new Error("capture_timeout");
         }
         const actualScrollY = await probe.call("scrollToY", band.bandY);
-        await waitNextAnimationFrame(world);
+        await waitForStability(world);
 
         const sigsToRead = Array.from(
           new Set(
@@ -625,12 +641,8 @@ export async function captureKeyboardBehavior(
         );
         const metaMap = await probe.call("readElementsBySignatures", sigsToRead);
 
-        const tBgA = performance.now();
         const bgABuf = await captureViewportPng(page, cdp);
-        const elapsedBg = performance.now() - tBgA;
-        if (elapsedBg < 25) {
-          await page.waitForTimeout(Math.ceil(25 - elapsedBg));
-        }
+        await waitForStability(world);
         const bgBBuf = await captureViewportPng(page, cdp);
 
         const bgImgA: DecodedPng = decodePng(bgABuf);
@@ -725,7 +737,10 @@ export async function captureKeyboardBehavior(
       stops.map((s) => s.inCompositeWidget).filter((w): w is string => Boolean(w)),
     );
 
-    const openDialogs = await checkOpenDialogsViaProbe(page, probe, options.signal);
+    // Save the original Tab and dialog observations before any arrow can
+    // switch a panel, select a radio button or open a submenu.
+    const openDialogs = await checkOpenDialogsViaProbe(page, probe, world, options.signal);
+    const arrows = await probeArrows(page, probe, world, options.signal);
 
     const clickables: ClickableElement[] = rawClickables.map((c) => ({
       signature: c.signature,
@@ -792,6 +807,7 @@ export async function captureKeyboardBehavior(
         cycleKind,
         ...(trapDetails ? { trapDetails } : {}),
         openDialogs,
+        arrows,
         unreachableClickables,
       },
       clickables,
